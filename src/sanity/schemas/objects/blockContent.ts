@@ -69,5 +69,78 @@ export default defineType({
         },
       ],
     }),
+    defineArrayMember({
+      name: 'ctaButton',
+      title: 'Button',
+      type: 'object',
+      fields: [
+        {
+          name: 'label',
+          title: 'Button Label',
+          type: 'string',
+          description: 'e.g. Register Now, Learn More, Book a Quiz',
+          validation: (Rule: any) => Rule.required(),
+        },
+        {
+          name: 'url',
+          title: 'Button Link / URL',
+          type: 'string',
+          description: 'Relative path (e.g. /book-a-quiz) or full URL (https://...)',
+          validation: (Rule: any) => Rule.required(),
+        },
+        {
+          name: 'openInNewTab',
+          title: 'Open in new tab',
+          type: 'boolean',
+          initialValue: false,
+        },
+      ],
+      preview: {
+        select: {
+          title: 'label',
+          subtitle: 'url',
+        },
+        prepare({ title, subtitle }: { title?: string; subtitle?: string }) {
+          return {
+            title: title ? `Button: ${title}` : 'Button',
+            subtitle: subtitle || '',
+          };
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'videoEmbed',
+      title: 'Video Embed (YouTube / Instagram)',
+      type: 'object',
+      fields: [
+        {
+          name: 'url',
+          title: 'YouTube or Instagram Video URL',
+          type: 'url',
+          description: 'Paste a YouTube (youtube.com / youtu.be) or Instagram (instagram.com/reel / /p) link.',
+          validation: (Rule: any) =>
+            Rule.required().uri({
+              scheme: ['http', 'https'],
+            }),
+        },
+        {
+          name: 'caption',
+          title: 'Caption (Optional)',
+          type: 'string',
+        },
+      ],
+      preview: {
+        select: {
+          title: 'caption',
+          subtitle: 'url',
+        },
+        prepare({ title, subtitle }: { title?: string; subtitle?: string }) {
+          return {
+            title: title ? `Video: ${title}` : 'Video Embed',
+            subtitle: subtitle || '',
+          };
+        },
+      },
+    }),
   ],
 });

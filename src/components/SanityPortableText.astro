@@ -105,6 +105,34 @@ if (typeof value === 'string') {
             const safeCaption = value.caption ? `<figcaption class="text-xs text-slate-500 mt-2 text-center font-medium">${escapeHtml(String(value.caption))}</figcaption>` : '';
             return `<figure class="my-8 rounded-2xl overflow-hidden shadow-sm border border-slate-100"><img src="${url}" alt="${safeAlt}" class="w-full h-auto object-cover" loading="lazy" />${safeCaption}</figure>`;
           },
+          ctaButton: ({ value }) => {
+            const label = escapeHtml(String(value?.label || 'Learn More').trim());
+            const rawUrl = String(value?.url || '#').trim();
+            const isSafeScheme = /^(https?:|\/|mailto:|tel:|#)/i.test(rawUrl);
+            const safeHref = isSafeScheme ? rawUrl.replace(/"/g, '&quot;') : '#';
+            const isExternal = /^https?:\/\//i.test(safeHref);
+            const target = (value?.openInNewTab || isExternal) ? ' target="_blank" rel="noopener noreferrer"' : '';
+            return `<div class="my-7 flex justify-start"><a href="${safeHref}"${target} class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#FDB913] hover:bg-amber-400 text-slate-950 font-black text-sm border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 transition-all font-heading no-underline"><span>${label}</span><span>&rarr;</span></a></div>`;
+          },
+          videoEmbed: ({ value }) => {
+            const rawUrl = String(value?.url || '').trim();
+            const isSafeScheme = /^https?:\/\//i.test(rawUrl);
+            if (!isSafeScheme) return '';
+            const safeHref = rawUrl.replace(/"/g, '&quot;');
+            const safeCaption = value?.caption ? `<figcaption class="text-xs text-slate-500 mt-2.5 text-center font-medium">${escapeHtml(String(value.caption))}</figcaption>` : '';
+
+            // Extract YouTube ID if YouTube link
+            const ytMatch = rawUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+            if (ytMatch && ytMatch[1]) {
+              const videoId = ytMatch[1];
+              return `<figure class="my-8"><div class="relative w-full aspect-video rounded-2xl overflow-hidden border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] bg-slate-900"><iframe src="https://www.youtube.com/embed/${videoId}" title="QShala Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy" class="w-full h-full border-0"></iframe></div><div class="mt-2.5 flex items-center justify-between gap-2">${safeCaption ? safeCaption : '<span></span>'}<a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="text-xs font-black text-[#30B2E7] hover:underline font-heading no-underline shrink-0">Watch on YouTube &rarr;</a></div></figure>`;
+            }
+
+            // Instagram or general video link preview card
+            const isInstagram = /instagram\.com/i.test(rawUrl);
+            const platformLabel = isInstagram ? 'Instagram Video' : 'Video';
+            return `<figure class="my-8"><a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="group block rounded-2xl border-2 border-black bg-[#FFFDF5] p-5 sm:p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 transition-all no-underline"><div class="flex items-center justify-between gap-4"><div class="flex items-center gap-4"><div class="w-12 h-12 rounded-2xl bg-[#FDB913] border-2 border-black flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform"><span class="text-slate-950 font-black text-lg leading-none">&#9654;</span></div><div><div class="text-xs font-black uppercase tracking-wider text-[#30B2E7] font-heading">${platformLabel}</div><div class="text-sm sm:text-base font-black text-slate-900 font-heading mt-0.5">Watch on ${isInstagram ? 'Instagram' : 'External Player'}</div></div></div><span class="px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-black font-heading shrink-0 group-hover:bg-[#30B2E7] transition-colors">Play &rarr;</span></div></a>${safeCaption}</figure>`;
+          },
         },
       },
     });
