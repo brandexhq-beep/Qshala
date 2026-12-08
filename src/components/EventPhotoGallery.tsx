@@ -51,20 +51,43 @@ export default function EventPhotoGallery({ photos, title }: Props) {
 
   const downloadImage = async (url: string, filename: string, e?: React.MouseEvent) => {
     e?.stopPropagation();
+    const safeName = filename || 'qshala-event-photo.jpg';
+
+    // Sanity CDN natively supports ?dl= to force Content-Disposition: attachment without CORS/popup issues
+    if (url.includes('cdn.sanity.io')) {
+      const sep = url.includes('?') ? '&' : '?';
+      const dlUrl = `${url}${sep}dl=${encodeURIComponent(safeName)}`;
+      const link = document.createElement('a');
+      link.href = dlUrl;
+      link.download = safeName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      return;
+    }
+
     try {
-      const response = await fetch(url);
+      const response = await fetch(url, { mode: 'cors' });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const blob = await response.blob();
       const blobUrl = window.URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = blobUrl;
-      link.download = filename || 'qshala-event-photo.jpg';
+      link.download = safeName;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      window.URL.revokeObjectURL(blobUrl);
+      setTimeout(() => window.URL.revokeObjectURL(blobUrl), 1000);
     } catch {
-      // Fallback: open in new tab
-      window.open(url, '_blank');
+      // Fallback: direct anchor download / new tab
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = safeName;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     }
   };
 
