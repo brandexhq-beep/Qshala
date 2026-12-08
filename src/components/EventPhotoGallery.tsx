@@ -215,9 +215,10 @@ export default function EventPhotoGallery({ photos, title }: Props) {
             </button>
 
             <img
-              src={photos[selectedIndex].url}
+              src={photos[selectedIndex].url.includes('cdn.sanity.io') ? `${photos[selectedIndex].url.split('?')[0]}?w=1600&auto=format&q=85` : photos[selectedIndex].url}
               alt={photos[selectedIndex].caption || 'Event photo'}
               className="max-h-[75vh] max-w-full object-contain rounded-xl shadow-2xl transition-all duration-200"
+              decoding="async"
             />
 
             <button
