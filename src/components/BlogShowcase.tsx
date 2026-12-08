@@ -3,7 +3,7 @@ import { useState } from 'react';
 export interface BlogPost {
   slug: string;
   title: string;
-  category: 'Blog' | 'Events';
+  category: 'Blog' | 'Events' | 'Event Report';
   readTime: string;
   summary: string;
   image: string;
@@ -42,6 +42,7 @@ const FILTERS = [
   { id: 'All', label: 'All' },
   { id: 'Blog', label: 'Blog' },
   { id: 'Events', label: 'Events' },
+  { id: 'Event Report', label: 'Event Report' },
 ] as const;
 
 interface BlogShowcaseProps {
@@ -49,7 +50,7 @@ interface BlogShowcaseProps {
 }
 
 export default function BlogShowcase({ initialPosts }: BlogShowcaseProps = {}) {
-  const [filter, setFilter] = useState<'All' | 'Blog' | 'Events'>('All');
+  const [filter, setFilter] = useState<'All' | 'Blog' | 'Events' | 'Event Report'>('All');
 
   // If initialPosts is provided (even if empty after deleting old placeholder blocks), respect it!
   const sourcePosts = initialPosts !== undefined ? initialPosts : ALL_BLOG_POSTS;
@@ -104,6 +105,7 @@ export default function BlogShowcase({ initialPosts }: BlogShowcaseProps = {}) {
                       alt={post.title} 
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                       loading="lazy"
+                      decoding="async"
                     />
                   </a>
                 )}

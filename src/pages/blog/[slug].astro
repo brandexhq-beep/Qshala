@@ -664,11 +664,11 @@ export async function getStaticPaths() {
       };
     }).filter((g: any) => Boolean(g.url));
 
-    const coverUrl = cp.imageUrl || 
-      (cp.mainImage ? getImageUrl(cp.mainImage, 1200, 675) : null) || 
-      cp.mainImageUrl || 
-      (cp.image ? getImageUrl(cp.image, 1200, 675) : null) || 
-      (gallery[0]?.url || null);
+    const coverUrl = (cp.mainImage ? getImageUrl(cp.mainImage, 1200, 675) : null) ||
+      (cp.imageUrl ? getImageUrl(cp.imageUrl, 1200, 675) : null) ||
+      (cp.mainImageUrl ? getImageUrl(cp.mainImageUrl, 1200, 675) : null) ||
+      (cp.image ? getImageUrl(cp.image, 1200, 675) : null) ||
+      (gallery[0]?.url ? getImageUrl(gallery[0].url, 1200, 675) : null);
 
     return {
       slug: slugStr,

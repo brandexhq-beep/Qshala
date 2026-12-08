@@ -18,26 +18,26 @@ const DEFAULT_POST_IMAGE = '/assets/media/banners/nlq_final.webp';
 
 function resolvePostImage(p: any): string {
   if (p.image) {
-    const url = getImageUrl(p.image, 800, 500);
+    const url = getImageUrl(p.image, 600, 400);
     if (url) return url;
   }
-  if (p.imageUrl) return p.imageUrl;
+  if (p.imageUrl) return getImageUrl(p.imageUrl, 600, 400);
   if (p.mainImage) {
-    const url = getImageUrl(p.mainImage, 800, 500);
+    const url = getImageUrl(p.mainImage, 600, 400);
     if (url) return url;
   }
-  if (p.mainImageUrl) return p.mainImageUrl;
+  if (p.mainImageUrl) return getImageUrl(p.mainImageUrl, 600, 400);
   const firstGallery = p.gallery?.[0];
   if (firstGallery) {
     if (firstGallery.image) {
-      const url = getImageUrl(firstGallery.image, 800, 500);
+      const url = getImageUrl(firstGallery.image, 600, 400);
       if (url) return url;
     }
     if (firstGallery.asset) {
-      const url = getImageUrl(firstGallery, 800, 500);
+      const url = getImageUrl(firstGallery, 600, 400);
       if (url) return url;
     }
-    if (firstGallery.url) return firstGallery.url;
+    if (firstGallery.url) return getImageUrl(firstGallery.url, 600, 400);
   }
   return DEFAULT_POST_IMAGE;
 }
@@ -65,7 +65,7 @@ const blogCaseStudies = caseStudies
 const formattedStandardPosts = cmsPosts.map((p: any) => ({
   slug: typeof p.slug === 'string' ? p.slug : p.slug?.current || '',
   title: p.title,
-  category: (p.category === 'Events' ? 'Events' : 'Blog') as any,
+  category: (p.category === 'Events' ? 'Events' : p.category === 'Event Report' ? 'Event Report' : 'Blog') as any,
   readTime: p.readTime || '5 min read',
   summary: p.summary || '',
   image: resolvePostImage(p),

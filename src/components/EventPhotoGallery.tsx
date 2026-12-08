@@ -49,18 +49,20 @@ export default function EventPhotoGallery({ photos, title }: Props) {
     };
   }, [selectedIndex, handleClose, handleNext, handlePrev]);
 
-  const downloadImage = async (url: string, filename: string, e?: React.MouseEvent) => {
-    e?.stopPropagation();
-    const safeName = filename || 'qshala-event-photo.jpg';
+  const getSanityDownloadUrl = (url: string, filename: string): string | null => {
+    if (!url || !url.includes('cdn.sanity.io')) return null;
+    const baseUrl = url.split('?')[0];
+    return `${baseUrl}?dl=${encodeURIComponent(filename || 'qshala-event-photo.jpg')}`;
+  };
 
-    // Sanity CDN natively supports ?dl= to force Content-Disposition: attachment without CORS/popup issues
+  const handleNonSanityDownload = async (url: string, filename: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    const safeName = filename || 'qshala-event-photo.jpg';
     if (url.includes('cdn.sanity.io')) {
-      const baseUrl = url.split('?')[0];
-      const dlUrl = `${baseUrl}?dl=${encodeURIComponent(safeName)}`;
-      window.location.assign(dlUrl);
+      // Handled natively by <a href="...?dl=..." data-astro-reload>
       return;
     }
-
+    e.preventDefault();
     try {
       const response = await fetch(url, { mode: 'cors' });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -74,15 +76,7 @@ export default function EventPhotoGallery({ photos, title }: Props) {
       document.body.removeChild(link);
       setTimeout(() => window.URL.revokeObjectURL(blobUrl), 1000);
     } catch {
-      // Fallback: direct anchor download / new tab
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = safeName;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      window.open(url, '_blank', 'noopener,noreferrer');
     }
   };
 
@@ -114,21 +108,22 @@ export default function EventPhotoGallery({ photos, title }: Props) {
             />
 
             {/* Hover overlay with Open indicator & direct Download button */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 p-3.5 flex flex-col justify-between">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-200 p-3.5 flex flex-col justify-between">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-xs text-white text-[11px] font-bold font-heading">
                   <ZoomIn className="w-3.5 h-3.5 text-[#30B2E7]" />
                   <span>Click to Open</span>
                 </span>
-                <button
-                  type="button"
-                  onClick={(e) => downloadImage(photo.url, `qshala-event-${idx + 1}.jpg`, e)}
+                <a
+                  href={getSanityDownloadUrl(photo.url, `qshala-event-${idx + 1}.jpg`) || photo.url}
+                  onClick={(e) => handleNonSanityDownload(photo.url, `qshala-event-${idx + 1}.jpg`, e)}
+                  data-astro-reload
                   title="Download Photo"
                   aria-label="Download Photo"
                   className="w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slate-900 flex items-center justify-center shadow-sm transition-transform active:scale-95 cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
-                </button>
+                </a>
               </div>
 
               {photo.caption && (
@@ -167,21 +162,22 @@ export default function EventPhotoGallery({ photos, title }: Props) {
             </div>
 
             <div className="flex items-center gap-2">
-              <button
-                type="button"
+              <a
+                href={getSanityDownloadUrl(photos[selectedIndex].url, `qshala-photo-${selectedIndex + 1}.jpg`) || photos[selectedIndex].url}
                 onClick={(e) =>
-                  downloadImage(
+                  handleNonSanityDownload(
                     photos[selectedIndex].url,
                     `qshala-photo-${selectedIndex + 1}.jpg`,
                     e
                   )
                 }
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold text-xs font-heading transition-colors cursor-pointer"
+                data-astro-reload
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold text-xs font-heading transition-colors cursor-pointer no-underline"
                 title="Download full size photo"
               >
                 <Download className="w-4 h-4 text-[#30B2E7]" />
                 <span className="hidden sm:inline">Download</span>
-              </button>
+              </a>
               <button
                 type="button"
                 onClick={handleClose}
