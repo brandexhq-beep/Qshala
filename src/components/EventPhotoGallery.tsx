@@ -55,11 +55,11 @@ export default function EventPhotoGallery({ photos, title }: Props) {
 
     // Sanity CDN natively supports ?dl= to force Content-Disposition: attachment without CORS/popup issues
     if (url.includes('cdn.sanity.io')) {
-      const sep = url.includes('?') ? '&' : '?';
-      const dlUrl = `${url}${sep}dl=${encodeURIComponent(safeName)}`;
+      const baseUrl = url.split('?')[0];
+      const dlUrl = `${baseUrl}?dl=${encodeURIComponent(safeName)}`;
       const link = document.createElement('a');
       link.href = dlUrl;
-      link.download = safeName;
+      link.rel = 'noopener noreferrer';
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -111,10 +111,11 @@ export default function EventPhotoGallery({ photos, title }: Props) {
             aria-label={`View photo ${idx + 1}: ${photo.caption || 'Event photo'}`}
           >
             <img
-              src={photo.url}
+              src={photo.url.includes('cdn.sanity.io') ? `${photo.url.split('?')[0]}?w=600&auto=format&q=80` : photo.url}
               alt={photo.caption || `Event photo ${idx + 1}`}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               loading="lazy"
+              decoding="async"
             />
 
             {/* Hover overlay with Open indicator & direct Download button */}
