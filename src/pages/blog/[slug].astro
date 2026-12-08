@@ -771,6 +771,20 @@ const articleSchema = {
   },
   "image": post.gallery && post.gallery[0] ? post.gallery[0].url : "https://qshala.com/og-image.jpg"
 };
+
+// Extract videoEmbed blocks from Portable Text body so they render in the right-side YouTube-style sidebar
+const sidebarVideos = Array.isArray(post.body)
+  ? post.body.filter((block: any) => block?._type === 'videoEmbed' && block?.url)
+  : [];
+const mainBody = Array.isArray(post.body)
+  ? post.body.filter((block: any) => block?._type !== 'videoEmbed')
+  : post.body;
+
+function getYouTubeInfo(rawUrl: string): { id: string; isShort: boolean } | null {
+  const m = String(rawUrl || '').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|(shorts)\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  if (!m || !m[2]) return null;
+  return { id: m[2], isShort: Boolean(m[1]) };
+}
 ---
 
 <BaseLayout 
@@ -836,7 +850,72 @@ const articleSchema = {
         )}
 
         <!-- Article Body -->
-        <SanityPortableText value={post.body || post.rawHtmlContent || post.content} class="prose prose-lg max-w-none text-slate-800 font-sans leading-relaxed" />
+        <SanityPortableText value={mainBody || post.rawHtmlContent || post.content} class="prose prose-lg max-w-none text-slate-800 font-sans leading-relaxed" />
+
+        <!-- Mobile Videos Section (shown inline on mobile/tablet; desktop renders in right sidebar) -->
+        {sidebarVideos.length > 0 && (
+          <section class="lg:hidden mt-8 pt-6 border-t border-slate-200 space-y-5">
+            <h2 class="text-xl font-black font-heading text-slate-900">
+              Event Videos
+            </h2>
+            <div class="space-y-5">
+              {sidebarVideos.map((vid: any) => {
+                const rawUrl = String(vid.url || '').trim();
+                const yt = getYouTubeInfo(rawUrl);
+                const isInstagram = /instagram\.com/i.test(rawUrl);
+                return yt ? (
+                  <figure class="space-y-2">
+                    <div class={`relative w-full rounded-2xl overflow-hidden border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] bg-slate-900 ${yt.isShort ? 'aspect-[9/16] max-w-[280px] mx-auto' : 'aspect-video'}`}>
+                      <iframe
+                        src={`https://www.youtube.com/embed/${yt.id}`}
+                        title={vid.caption || 'QShala Event Video'}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen
+                        loading="lazy"
+                        class="w-full h-full border-0"
+                      />
+                    </div>
+                    <div class="flex items-center justify-between gap-2 px-1">
+                      {vid.caption ? <figcaption class="text-xs text-slate-600 font-semibold">{vid.caption}</figcaption> : <span />}
+                      <a href={rawUrl} target="_blank" rel="noopener noreferrer" class="text-xs font-black text-[#30B2E7] hover:underline font-heading shrink-0">
+                        Watch on YouTube &rarr;
+                      </a>
+                    </div>
+                  </figure>
+                ) : (
+                  <figure class="space-y-2">
+                    <a
+                      href={rawUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="group block rounded-2xl border-2 border-black bg-white p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 transition-all no-underline"
+                    >
+                      <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                          <div class="w-11 h-11 rounded-xl bg-[#FDB913] border-2 border-black flex items-center justify-center shrink-0">
+                            <span class="text-slate-950 font-black text-base leading-none">&#9654;</span>
+                          </div>
+                          <div>
+                            <div class="text-[10px] font-black uppercase tracking-wider text-[#30B2E7] font-heading">
+                              {isInstagram ? 'Instagram Video' : 'Video'}
+                            </div>
+                            <div class="text-sm font-black text-slate-900 font-heading">
+                              Watch on {isInstagram ? 'Instagram' : 'External Player'}
+                            </div>
+                          </div>
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-full bg-slate-900 text-white text-xs font-black font-heading shrink-0">
+                          Play &rarr;
+                        </span>
+                      </div>
+                    </a>
+                    {vid.caption && <figcaption class="text-xs text-slate-600 font-semibold text-center">{vid.caption}</figcaption>}
+                  </figure>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         <!-- Interactive Event Photo Gallery (Clickable, Openable in Full-Screen Lightbox & Downloadable) -->
         {post.gallery && post.gallery.length > 0 && (
@@ -908,6 +987,73 @@ const articleSchema = {
             </a>
           </div>
         </div>
+
+        {/* YouTube-Style Right-Side Event Videos */}
+        {sidebarVideos.length > 0 && (
+          <div class="w-full max-w-sm space-y-4">
+            <div class="flex items-center justify-between px-1">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#30B2E7]/15 text-[#0284C7] font-black text-[10px] uppercase tracking-wider font-heading">
+                Event Videos ({sidebarVideos.length})
+              </span>
+            </div>
+            <div class="space-y-4">
+              {sidebarVideos.map((vid: any) => {
+                const rawUrl = String(vid.url || '').trim();
+                const yt = getYouTubeInfo(rawUrl);
+                const isInstagram = /instagram\.com/i.test(rawUrl);
+                return yt ? (
+                  <figure class="bg-white p-3 rounded-2xl border border-slate-200/90 shadow-xs space-y-2">
+                    <div class={`relative w-full rounded-xl overflow-hidden border border-black bg-slate-900 ${yt.isShort ? 'aspect-[9/16] max-w-[220px] mx-auto' : 'aspect-video'}`}>
+                      <iframe
+                        src={`https://www.youtube.com/embed/${yt.id}`}
+                        title={vid.caption || 'QShala Event Video'}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen
+                        loading="lazy"
+                        class="w-full h-full border-0"
+                      />
+                    </div>
+                    <div class="flex items-center justify-between gap-2 px-0.5">
+                      {vid.caption ? <figcaption class="text-xs text-slate-700 font-bold line-clamp-2">{vid.caption}</figcaption> : <span />}
+                      <a href={rawUrl} target="_blank" rel="noopener noreferrer" class="text-[11px] font-black text-[#30B2E7] hover:underline font-heading shrink-0">
+                        YouTube &rarr;
+                      </a>
+                    </div>
+                  </figure>
+                ) : (
+                  <figure class="space-y-1.5">
+                    <a
+                      href={rawUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="group block rounded-2xl border-2 border-black bg-white p-4 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 transition-all no-underline"
+                    >
+                      <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                          <div class="w-10 h-10 rounded-xl bg-[#FDB913] border-2 border-black flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                            <span class="text-slate-950 font-black text-sm leading-none">&#9654;</span>
+                          </div>
+                          <div class="min-w-0">
+                            <div class="text-[10px] font-black uppercase tracking-wider text-[#30B2E7] font-heading">
+                              {isInstagram ? 'Instagram' : 'Video'}
+                            </div>
+                            <div class="text-xs font-black text-slate-900 font-heading truncate">
+                              Watch on {isInstagram ? 'Instagram' : 'Player'}
+                            </div>
+                          </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-slate-900 text-white text-[10px] font-black font-heading shrink-0 group-hover:bg-[#30B2E7] transition-colors">
+                          Play &rarr;
+                        </span>
+                      </div>
+                    </a>
+                    {vid.caption && <figcaption class="text-xs text-slate-600 font-semibold px-1">{vid.caption}</figcaption>}
+                  </figure>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
 
     </div>
