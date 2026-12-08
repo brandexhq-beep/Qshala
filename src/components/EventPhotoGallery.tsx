@@ -57,12 +57,7 @@ export default function EventPhotoGallery({ photos, title }: Props) {
     if (url.includes('cdn.sanity.io')) {
       const baseUrl = url.split('?')[0];
       const dlUrl = `${baseUrl}?dl=${encodeURIComponent(safeName)}`;
-      const link = document.createElement('a');
-      link.href = dlUrl;
-      link.rel = 'noopener noreferrer';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      window.location.assign(dlUrl);
       return;
     }
 
