@@ -65,7 +65,7 @@ const blogCaseStudies = caseStudies
 const formattedStandardPosts = cmsPosts.map((p: any) => ({
   slug: typeof p.slug === 'string' ? p.slug : p.slug?.current || '',
   title: p.title,
-  category: (p.category === 'Events' ? 'Events' : p.category === 'Event Report' ? 'Event Report' : 'Blog') as any,
+  category: (p.category === 'Events' ? 'Events' : (p.category === 'Report' || p.category === 'Event Report') ? 'Report' : 'Blog') as any,
   readTime: p.readTime || '5 min read',
   summary: p.summary || '',
   image: resolvePostImage(p),

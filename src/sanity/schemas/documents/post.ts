@@ -39,7 +39,7 @@ export default defineType({
         list: [
           { title: 'Blog', value: 'Blog' },
           { title: 'Events', value: 'Events' },
-          { title: 'Event Report', value: 'Event Report' },
+          { title: 'Report', value: 'Report' },
           { title: 'Case Study', value: 'Case Study' },
           { title: 'Insights', value: 'Insights' },
           { title: 'School', value: 'School' },
