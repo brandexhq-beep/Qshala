@@ -18,6 +18,15 @@ const address = siteSettings.officeAddress || '1st Floor, 680, Fortuna 1, 8th Ma
 const mapsUrl = siteSettings.googleMapsUrl || 'https://maps.google.com/?q=Walnut+Knowledge+Solutions+JP+Nagar+Bengaluru';
 const rawCopyright = footerData.copyrightText || `© ${new Date().getFullYear()} Walnut Knowledge Solutions Private Limited. All rights reserved.`;
 const copyright = rawCopyright.replace(/Curiosita Educational Services( Pvt\. Ltd\.)?/gi, 'Walnut Knowledge Solutions Private Limited');
+const getSocialUrl = (platform: string, fallback: string) => {
+  const match = siteSettings?.socialLinks?.find((s: any) => s?.platform?.toLowerCase() === platform.toLowerCase());
+  return match?.url || fallback;
+};
+const instagramUrl = getSocialUrl('instagram', 'https://www.instagram.com/qshala_official/');
+const facebookUrl = getSocialUrl('facebook', 'https://www.facebook.com/qshala/');
+const linkedinUrl = getSocialUrl('linkedin', 'https://www.linkedin.com/company/walnut-knowledge-solutions/');
+const youtubeUrl = getSocialUrl('youtube', 'https://www.youtube.com/@qshala');
+const twitterUrl = getSocialUrl('twitter', 'https://twitter.com/qshala');
 ---
 
 <footer 
@@ -149,7 +158,7 @@ const copyright = rawCopyright.replace(/Curiosita Educational Services( Pvt\. Lt
             
             <!-- Instagram -->
             <a 
-              href="https://www.instagram.com/qshala/" 
+              href={instagramUrl} 
               target="_blank" 
               rel="noopener noreferrer"
               aria-label="Instagram"

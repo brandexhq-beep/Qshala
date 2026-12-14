@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import LoadingScreen from '../components/LoadingScreen';
 import { ClientRouter } from 'astro:transitions';
+import Analytics from '@vercel/analytics/astro';
 
 export interface BreadcrumbItem {
   name: string;
@@ -185,7 +186,7 @@ const orgEntity: Record<string, any> = {
   "sameAs": [
     "https://twitter.com/qshala",
     "https://www.linkedin.com/company/walnut-knowledge-solutions/",
-    "https://www.instagram.com/qshala/",
+    "https://www.instagram.com/qshala_official/",
     "https://www.facebook.com/qshala/",
     "https://www.youtube.com/@qshala"
   ]
@@ -534,5 +535,6 @@ const jsonLd = {
         });
       })();
     </script>
+    <Analytics />
   </body>
 </html>
