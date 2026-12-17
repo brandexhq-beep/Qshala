@@ -108,6 +108,19 @@ export default defineType({
       initialValue: true,
     }),
     defineField({
+      name: 'blogCategory',
+      title: 'Blog Feed Category (when shown in Blog)',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Report', value: 'Report' },
+          { title: 'Events', value: 'Events' },
+          { title: 'Blog', value: 'Blog' },
+        ],
+      },
+      initialValue: 'Report',
+    }),
+    defineField({
       name: 'isFeatured',
       title: 'Feature on Homepage Carousel Showcase',
       type: 'boolean',

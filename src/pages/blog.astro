@@ -55,7 +55,7 @@ const blogCaseStudies = caseStudies
   .map((cs: any) => ({
     slug: typeof cs.slug === 'string' ? cs.slug : cs.slug?.current || '',
     title: cs.title,
-    category: 'Events' as const,
+    category: ((cs.blogCategory === 'Events' || cs.blogCategory === 'Blog' || cs.blogCategory === 'Report') ? cs.blogCategory : 'Report') as 'Blog' | 'Events' | 'Report',
     readTime: cs.clientName ? `${cs.clientName}` : 'Event Story',
     summary: cs.summary || '',
     image: resolvePostImage(cs),

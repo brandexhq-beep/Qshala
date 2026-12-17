@@ -708,7 +708,7 @@ export async function getStaticPaths() {
       cmsMap.set(slugStr, {
         slug: slugStr,
         title: cs.title,
-        category: 'Events',
+        category: cs.blogCategory || 'Report',
         readTime: cs.clientName ? cs.clientName : 'Case Study',
         date: cs.publishedDate ? new Date(cs.publishedDate).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'Recent',
         isoDate: cs.publishedDate || '2026-10-14T10:00:00+05:30',
