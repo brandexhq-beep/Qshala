@@ -548,6 +548,83 @@ if (highlightsTrack && highlightsPrevBtn && highlightsNextBtn) {
   updateHighlightsButtons();
 }
 
+// Highlights Photo Lightbox
+const highlightTriggers = Array.from(
+  document.querySelectorAll<HTMLButtonElement>('[data-highlight-idx]'),
+);
+const lightboxEl = document.getElementById('qqq-lightbox');
+const lightboxImg = document.getElementById('qqq-lightbox-img') as HTMLImageElement | null;
+const lightboxCaption = document.getElementById('qqq-lightbox-caption');
+const lightboxCounter = document.getElementById('qqq-lightbox-counter');
+const lightboxCloseBtn = document.getElementById('qqq-lightbox-close') as HTMLButtonElement | null;
+const lightboxPrevBtn = document.getElementById('qqq-lightbox-prev') as HTMLButtonElement | null;
+const lightboxNextBtn = document.getElementById('qqq-lightbox-next') as HTMLButtonElement | null;
+
+if (highlightTriggers.length > 0 && lightboxEl && lightboxImg) {
+  let activeIdx = 0;
+  let lastTrigger: HTMLButtonElement | null = null;
+
+  const renderLightboxSlide = (index: number) => {
+    const total = highlightTriggers.length;
+    activeIdx = ((index % total) + total) % total;
+    const trigger = highlightTriggers[activeIdx];
+    const src = trigger.dataset.fullSrc || '';
+    const alt = trigger.dataset.alt || 'QShala Quriosity Quiz highlight';
+    const caption = trigger.dataset.caption || '';
+
+    lightboxImg.src = src;
+    lightboxImg.alt = alt;
+
+    if (lightboxCounter) {
+      lightboxCounter.textContent = `${activeIdx + 1} / ${total}`;
+    }
+    if (lightboxCaption) {
+      lightboxCaption.textContent = caption;
+      lightboxCaption.hidden = !caption;
+    }
+  };
+
+  const openLightbox = (index: number, trigger: HTMLButtonElement) => {
+    lastTrigger = trigger;
+    renderLightboxSlide(index);
+    lightboxEl.hidden = false;
+    lightboxEl.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    lightboxCloseBtn?.focus();
+  };
+
+  const closeLightbox = () => {
+    if (lightboxEl.hidden) return;
+    lightboxEl.hidden = true;
+    lightboxEl.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    lastTrigger?.focus();
+    lastTrigger = null;
+  };
+
+  highlightTriggers.forEach((btn, idx) => {
+    btn.addEventListener('click', () => openLightbox(idx, btn));
+  });
+
+  lightboxEl.querySelectorAll('[data-lightbox-close]').forEach((el) => {
+    el.addEventListener('click', closeLightbox);
+  });
+
+  lightboxPrevBtn?.addEventListener('click', () => renderLightboxSlide(activeIdx - 1));
+  lightboxNextBtn?.addEventListener('click', () => renderLightboxSlide(activeIdx + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (lightboxEl.hidden) return;
+    if (e.key === 'Escape') {
+      closeLightbox();
+    } else if (e.key === 'ArrowLeft') {
+      renderLightboxSlide(activeIdx - 1);
+    } else if (e.key === 'ArrowRight') {
+      renderLightboxSlide(activeIdx + 1);
+    }
+  });
+}
+
 // What's Happening on the Day Mind-Map Nodes
 const mindmapNodes = document.querySelectorAll<HTMLButtonElement>('[data-mindmap-idx]');
 const spotlightNum = document.getElementById('mindmap-spotlight-num');

@@ -10,7 +10,10 @@ const { page } = Astro.props;
 const schoolsCount = page.participationSchoolsCount ?? 29;
 const teamsCount = page.participationTeamsCount ?? 116;
 const studentsCount = page.participationStudentsCount || teamsCount * 3;
-const logos = (page.schoolLogos ?? []).filter((item) => Boolean(resolveImageUrl(item.logo, { height: 80 })));
+const logos = (page.schoolLogos ?? []).filter((item) => Boolean(resolveImageUrl(item.logo, { height: 180 })));
+// Repeat small logo sets so each half of the marquee fills wide desktop viewports cleanly with zero blank gap.
+const baseLogos = logos.length > 0 && logos.length < 8 ? [...logos, ...logos] : logos;
+const trackLogos = logos.length > 0 ? [...baseLogos, ...baseLogos] : [];
 ---
 
 <section class="participation-band" aria-label="Live participation counter and participating schools">
@@ -44,10 +47,10 @@ const logos = (page.schoolLogos ?? []).filter((item) => Boolean(resolveImageUrl(
       {logos.length > 0 ? (
         <div class="schools-marquee-viewport">
           <div class="schools-marquee-track">
-            {[...logos, ...logos].map((school, idx) => (
+            {trackLogos.map((school, idx) => (
               <div class="school-logo-pill" aria-hidden={idx >= logos.length ? 'true' : undefined}>
                 <img
-                  src={resolveImageUrl(school.logo, { height: 80 })}
+                  src={resolveImageUrl(school.logo, { height: 180 })}
                   alt={idx >= logos.length ? '' : (school.logoAlt || `${school.name} logo`)}
                   loading="lazy"
                   decoding="async"

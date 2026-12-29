@@ -28,7 +28,9 @@ export const SITE_SETTINGS_QUERY = /* groq */ `
 `;
 
 export const QQQ_LANDING_PAGE_QUERY = /* groq */ `
-  *[_type == "flagshipEvent" && slug.current == "qqq-2027"][0]{
+  *[_type == "flagshipEvent" && (_id == "flagshipEvent-qqq-2027" || slug.current == "qqq-2027" || slug.current == "qshala-quriosity-quiz-qqq-2027")][0]{
+    _id,
+    "slug": slug.current,
     title,
     status,
     registrationUrl,

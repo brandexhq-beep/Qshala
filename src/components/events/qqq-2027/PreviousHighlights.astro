@@ -50,19 +50,39 @@ const photos = (page.previousHighlights ?? []).filter((p) => Boolean(resolveImag
     {photos.length > 0 ? (
       <div class="highlights-carousel" id="highlights-carousel">
         <div class="highlights-carousel-track" id="highlights-carousel-track">
-          {photos.map((photo) => (
-            <figure class="highlight-card">
-              <div class="highlight-frame">
-                <img
-                  src={resolveImageUrl(photo.image, { width: 800 })}
-                  alt={photo.alt || photo.caption || 'QShala Quriosity Quiz highlight'}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              {photo.caption && <figcaption class="highlight-caption">{photo.caption}</figcaption>}
-            </figure>
-          ))}
+          {photos.map((photo, idx) => {
+            const altText = photo.alt || photo.caption || `QShala Quriosity Quiz highlight ${idx + 1}`;
+            const fullSrc = resolveImageUrl(photo.image, { width: 1600 });
+            return (
+              <figure class="highlight-card">
+                <button
+                  type="button"
+                  class="highlight-frame highlight-frame-btn"
+                  data-highlight-idx={idx}
+                  data-full-src={fullSrc}
+                  data-alt={altText}
+                  data-caption={photo.caption || ''}
+                  aria-label={`View photo larger: ${altText}`}
+                >
+                  <img
+                    src={resolveImageUrl(photo.image, { width: 800 })}
+                    alt={altText}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="highlight-zoom-hint" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="15 3 21 3 21 9"></polyline>
+                      <polyline points="9 21 3 21 3 15"></polyline>
+                      <line x1="21" y1="3" x2="14" y2="10"></line>
+                      <line x1="3" y1="21" x2="10" y2="14"></line>
+                    </svg>
+                  </span>
+                </button>
+                {photo.caption && <figcaption class="highlight-caption">{photo.caption}</figcaption>}
+              </figure>
+            );
+          })}
         </div>
       </div>
     ) : (
@@ -71,4 +91,67 @@ const photos = (page.previousHighlights ?? []).filter((p) => Boolean(resolveImag
       </div>
     )}
   </div>
+
+  {photos.length > 0 && (
+    <div
+      id="qqq-lightbox"
+      class="qqq-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Highlight photo viewer"
+      aria-hidden="true"
+      hidden
+    >
+      <div class="qqq-lightbox-backdrop" data-lightbox-close></div>
+      <div class="qqq-lightbox-dialog">
+        <div class="qqq-lightbox-topbar">
+          <span id="qqq-lightbox-counter" class="qqq-lightbox-counter">1 / {photos.length}</span>
+          <button
+            type="button"
+            id="qqq-lightbox-close"
+            class="qqq-lightbox-close"
+            data-lightbox-close
+            aria-label="Close photo viewer"
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="qqq-lightbox-stage">
+          {photos.length > 1 && (
+            <button
+              type="button"
+              id="qqq-lightbox-prev"
+              class="qqq-lightbox-nav qqq-lightbox-prev"
+              aria-label="Previous photo"
+            >
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+          )}
+
+          <img id="qqq-lightbox-img" class="qqq-lightbox-img" src="" alt="" decoding="async" />
+
+          {photos.length > 1 && (
+            <button
+              type="button"
+              id="qqq-lightbox-next"
+              class="qqq-lightbox-nav qqq-lightbox-next"
+              aria-label="Next photo"
+            >
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          )}
+        </div>
+
+        <p id="qqq-lightbox-caption" class="qqq-lightbox-caption" hidden></p>
+      </div>
+    </div>
+  )}
 </section>

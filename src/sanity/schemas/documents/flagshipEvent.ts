@@ -27,7 +27,7 @@ export default defineType({
       name: 'slug',
       title: 'Slug (URL under /blog/)',
       type: 'slug',
-      description: 'e.g. qqq-2027 → qshala.com/blog/qqq-2027',
+      description: 'e.g. qqq-2027 → qshala.com/blog/qqq-2027. Note: changing this slug after launch changes the URL — coordinate with the dev team first so redirects are added.',
       options: { source: 'title', maxLength: 96 },
       group: 'card',
       validation: (Rule) => Rule.required(),

@@ -4,6 +4,11 @@
       "source": "/admin(.*)",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/blog/qshala-quriosity-quiz-qqq-2027",
+      "destination": "/blog/qqq-2027",
+      "permanent": true
     }
   ],
   "headers": [

@@ -84,19 +84,20 @@ const formattedStandardPosts = cmsPosts.map((p: any) => {
 // Surface Flagship Event Landing Pages as dedicated Events cards linking to /blog/<slug>
 const flagshipCards = (Array.isArray(flagshipEvents) ? flagshipEvents : []).map((fe: any) => {
   const slugStr = typeof fe.slug === 'string' ? fe.slug : fe.slug?.current || '';
+  const isQqq = fe._id === 'flagshipEvent-qqq-2027' || slugStr === 'qqq-2027' || slugStr.includes('qqq-2027');
   return {
-    slug: `flagship-${slugStr}`,
+    slug: `flagship-${slugStr || fe._id}`,
     title: fe.title,
     category: 'Events' as const,
     readTime: fe.status === 'Completed' ? 'Completed' : (fe.cardBadge || 'Flagship Event'),
     summary: fe.cardSummary || `${fe.eventDateLabel || ''} — View event details, prizes, and registration.`.trim(),
     image: fe.cardImage ? getImageUrl(fe.cardImage, 600, 400) : DEFAULT_POST_IMAGE,
-    landingPageUrl: `/blog/${slugStr}`,
+    landingPageUrl: isQqq ? '/blog/qqq-2027' : `/blog/${slugStr}`,
     sortDate: getPostTimestamp({ isoDate: fe.eventStartISO, _createdAt: fe._createdAt }),
   };
 });
 
-const hasQqqFlagship = flagshipCards.some((c: any) => c.landingPageUrl === '/blog/qqq-2027');
+const hasQqqFlagship = flagshipCards.some((c: any) => c.landingPageUrl === '/blog/qqq-2027' || c.slug.includes('qqq-2027'));
 if (!hasQqqFlagship) {
   flagshipCards.unshift({
     slug: 'flagship-qqq-2027',
