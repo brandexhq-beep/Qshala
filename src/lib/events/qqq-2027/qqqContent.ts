@@ -269,7 +269,7 @@ function mergeNonEmpty<T extends Record<string, any>>(base: T, incoming: Partial
  * to the verified static baseline so builds never fail before CMS setup.
  */
 export async function getQQQContent(): Promise<QQQResolvedContent> {
-  if (!isSanityConfigured || !sanityClient) {
+  if (!isSanityConfigured() || !sanityClient) {
     return {
       source: 'static-fallback',
       settings: FALLBACK_SETTINGS,
@@ -278,15 +278,30 @@ export async function getQQQContent(): Promise<QQQResolvedContent> {
   }
 
   try {
-    const [rawSettings, rawPage] = await Promise.all([
-      sanityClient.fetch<Partial<SiteSettingsData> | null>(SITE_SETTINGS_QUERY),
-      sanityClient.fetch<Partial<QQQLandingPageData> | null>(QQQ_LANDING_PAGE_QUERY),
-    ]);
+    const rawPage = await sanityClient.fetch<Record<string, any> | null>(QQQ_LANDING_PAGE_QUERY);
+    if (!rawPage) {
+      return {
+        source: 'static-fallback',
+        settings: FALLBACK_SETTINGS,
+        page: FALLBACK_PAGE,
+      };
+    }
+
+    const pageSettingsOverrides: Partial<SiteSettingsData> = {};
+    if (typeof rawPage.registrationUrl === 'string' && rawPage.registrationUrl.trim()) {
+      pageSettingsOverrides.registrationUrl = rawPage.registrationUrl.trim();
+    }
+    if (typeof rawPage.regCloseISO === 'string' && rawPage.regCloseISO.trim()) {
+      pageSettingsOverrides.regCloseISO = rawPage.regCloseISO.trim();
+    }
+    if (typeof rawPage.closedMessage === 'string' && rawPage.closedMessage.trim()) {
+      pageSettingsOverrides.closedMessage = rawPage.closedMessage.trim();
+    }
 
     return {
       source: 'sanity',
-      settings: mergeNonEmpty(FALLBACK_SETTINGS, rawSettings),
-      page: mergeNonEmpty(FALLBACK_PAGE, rawPage),
+      settings: mergeNonEmpty(FALLBACK_SETTINGS, pageSettingsOverrides),
+      page: mergeNonEmpty(FALLBACK_PAGE, rawPage as Partial<QQQLandingPageData>),
     };
   } catch (err) {
     console.warn('[sanity] Falling back to static QQQ content:', err);

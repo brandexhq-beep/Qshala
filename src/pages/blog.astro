@@ -6,12 +6,15 @@ import QTMascot from '../components/QTMascot';
 import BlogShowcase, { type BlogPost } from '../components/BlogShowcase';
 import NewsletterSubscription from '../components/NewsletterSubscription';
 import { getPosts, getAllCaseStudies, getSiteSettings } from '../lib/sanity/api';
+import { sanityClient, isSanityConfigured } from '../lib/sanity/client';
+import { allFlagshipEventsQuery } from '../lib/sanity/queries';
 import { getImageUrl } from '../lib/sanity/image';
 
-const [cmsPosts, caseStudies, siteSettings] = await Promise.all([
+const [cmsPosts, caseStudies, siteSettings, flagshipEvents] = await Promise.all([
   getPosts(),
   getAllCaseStudies(),
   getSiteSettings(),
+  isSanityConfigured() ? sanityClient.fetch(allFlagshipEventsQuery).catch(() => []) : Promise.resolve([]),
 ]);
 
 const DEFAULT_POST_IMAGE = '/assets/media/banners/nlq_final.webp';
@@ -64,6 +67,8 @@ const blogCaseStudies = caseStudies
 
 const formattedStandardPosts = cmsPosts.map((p: any) => {
   const slugStr = typeof p.slug === 'string' ? p.slug : p.slug?.current || '';
+  const rawLanding = typeof p.landingPageUrl === 'string' ? p.landingPageUrl.trim() : '';
+  const safeLanding = /^(\/|https?:\/\/)/i.test(rawLanding) ? rawLanding : undefined;
   return {
     slug: slugStr,
     title: p.title,
@@ -71,13 +76,42 @@ const formattedStandardPosts = cmsPosts.map((p: any) => {
     readTime: p.readTime || '5 min read',
     summary: p.summary || '',
     image: resolvePostImage(p),
-    landingPageUrl: p.landingPageUrl || (slugStr === 'the-qshala-quriosity-quiz-is-back-bengalurus-inter-school-quiz-returns-on-23-january-2027' ? '/blog/qqq-2027' : undefined),
+    landingPageUrl: safeLanding,
     sortDate: getPostTimestamp(p),
   };
 });
 
+// Surface Flagship Event Landing Pages as dedicated Events cards linking to /blog/<slug>
+const flagshipCards = (Array.isArray(flagshipEvents) ? flagshipEvents : []).map((fe: any) => {
+  const slugStr = typeof fe.slug === 'string' ? fe.slug : fe.slug?.current || '';
+  return {
+    slug: `flagship-${slugStr}`,
+    title: fe.title,
+    category: 'Events' as const,
+    readTime: fe.status === 'Completed' ? 'Completed' : (fe.cardBadge || 'Flagship Event'),
+    summary: fe.cardSummary || `${fe.eventDateLabel || ''} — View event details, prizes, and registration.`.trim(),
+    image: fe.cardImage ? getImageUrl(fe.cardImage, 600, 400) : DEFAULT_POST_IMAGE,
+    landingPageUrl: `/blog/${slugStr}`,
+    sortDate: getPostTimestamp({ isoDate: fe.eventStartISO, _createdAt: fe._createdAt }),
+  };
+});
+
+const hasQqqFlagship = flagshipCards.some((c: any) => c.landingPageUrl === '/blog/qqq-2027');
+if (!hasQqqFlagship) {
+  flagshipCards.unshift({
+    slug: 'flagship-qqq-2027',
+    title: 'QShala Quriosity Quiz 2027',
+    category: 'Events' as const,
+    readTime: 'Flagship Event',
+    summary: 'Bengaluru’s flagship inter-school quiz for Grades 4 to 9 at NIMHANS Convention Centre — details, prizes, guest quizmaster, and registration.',
+    image: DEFAULT_POST_IMAGE,
+    landingPageUrl: '/blog/qqq-2027',
+    sortDate: new Date('2027-01-23T09:00:00+05:30').getTime(),
+  });
+}
+
 // Reverse chronological order: latest first. Sort by publication date, falling back to creation date.
-const formattedPosts: BlogPost[] = [...blogCaseStudies, ...formattedStandardPosts]
+const formattedPosts: BlogPost[] = [...flagshipCards, ...blogCaseStudies, ...formattedStandardPosts]
   .sort((a, b) => b.sortDate - a.sortDate)
   .map(({ sortDate, ...post }) => post);
 

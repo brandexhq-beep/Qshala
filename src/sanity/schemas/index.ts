@@ -18,6 +18,7 @@ import homePage from './documents/homePage';
 import aboutPage from './documents/aboutPage';
 import servicePage from './documents/servicePage';
 import event from './documents/event';
+import flagshipEvent from './documents/flagshipEvent';
 import caseStudy from './documents/caseStudy';
 import career from './documents/career';
 import teamMember from './documents/teamMember';
@@ -49,6 +50,7 @@ export const schemaTypes = [
   aboutPage,
   servicePage,
   event,
+  flagshipEvent,
   caseStudy,
   career,
   teamMember,

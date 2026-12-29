@@ -228,6 +228,8 @@ export const upcomingEventsQuery = `*[_type == "event" && isFeatured != false] |
   isoDate,
   desc,
   venue,
+  status,
+  landingPageUrl,
   buttonType,
   buttonText,
   buttonUrl,
@@ -413,12 +415,30 @@ export const allTestimonialsQuery = `*[_type == "testimonial"] | order(order asc
   rating
 }`;
 
+export const allFlagshipEventsQuery = `*[_type == "flagshipEvent" && showInBlogFeed != false] | order(coalesce(eventStartISO, _createdAt) desc){
+  _id,
+  _createdAt,
+  "slug": slug.current,
+  title,
+  status,
+  cardSummary,
+  cardBadge,
+  cardImage{
+    ...,
+    "url": asset->url,
+    asset->
+  },
+  eventStartISO,
+  eventDateLabel
+}`;
+
 export const allPostsQuery = `*[_type == "post"] | order(coalesce(isoDate, publishedAt, _createdAt) desc){
   _id,
   _createdAt,
   "slug": slug.current,
   title,
   category,
+  landingPageUrl,
   readTime,
   date,
   isoDate,
@@ -463,6 +483,7 @@ export const postBySlugQuery = `*[_type == "post" && slug.current == $slug][0]{
   "slug": slug.current,
   title,
   category,
+  landingPageUrl,
   readTime,
   date,
   isoDate,

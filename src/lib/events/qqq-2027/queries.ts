@@ -28,7 +28,12 @@ export const SITE_SETTINGS_QUERY = /* groq */ `
 `;
 
 export const QQQ_LANDING_PAGE_QUERY = /* groq */ `
-  *[_type == "qqqLandingPage" && _id == "qqqLandingPage"][0]{
+  *[_type == "flagshipEvent" && slug.current == "qqq-2027"][0]{
+    title,
+    status,
+    registrationUrl,
+    regCloseISO,
+    closedMessage,
     heroSubtitle,
     eventDateLabel,
     venueLabel,
@@ -124,11 +129,13 @@ export const QQQ_LANDING_PAGE_QUERY = /* groq */ `
       spanFull
     },
     partnersHeading,
-    partners[]->{
-      _id,
+    partners[]{
       name,
       role,
-      logo,
+      logo{
+        ...,
+        asset->{url}
+      },
       "logoAlt": coalesce(logo.alt, name + " logo"),
       websiteUrl
     },
@@ -177,8 +184,7 @@ export const QQQ_LANDING_PAGE_QUERY = /* groq */ `
     faqHeading,
     faqLead,
     faqHelperTitle,
-    faqItems[]->{
-      _id,
+    faqItems[]{
       question,
       answer,
       category,

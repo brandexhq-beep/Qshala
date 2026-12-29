@@ -1,0 +1,462 @@
+import { defineType, defineField } from 'sanity';
+
+export default defineType({
+  name: 'flagshipEvent',
+  title: 'Flagship Event Landing Pages',
+  type: 'document',
+  groups: [
+    { name: 'card', title: 'Blog Card & Meta', default: true },
+    { name: 'hero', title: 'Hero & Countdown' },
+    { name: 'about', title: 'About & Clue Stage' },
+    { name: 'howItWorks', title: 'How It Works' },
+    { name: 'quizmaster', title: 'Guest Quizmaster' },
+    { name: 'perksPrizes', title: 'Perks, Prizes & Partners' },
+    { name: 'registerWatch', title: 'Registration & Watch' },
+    { name: 'faq', title: 'FAQ' },
+  ],
+  fields: [
+    // Card & Meta
+    defineField({
+      name: 'title',
+      title: 'Event Title',
+      type: 'string',
+      group: 'card',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'slug',
+      title: 'Slug (URL under /blog/)',
+      type: 'slug',
+      description: 'e.g. qqq-2027 → qshala.com/blog/qqq-2027',
+      options: { source: 'title', maxLength: 96 },
+      group: 'card',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'status',
+      title: 'Event Status',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Upcoming', value: 'Upcoming' },
+          { title: 'Completed', value: 'Completed' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'Upcoming',
+      group: 'card',
+    }),
+    defineField({
+      name: 'cardSummary',
+      title: 'Blog Card Summary',
+      type: 'text',
+      rows: 2,
+      description: 'Short description shown on the /blog Events card.',
+      group: 'card',
+    }),
+    defineField({
+      name: 'cardBadge',
+      title: 'Blog Card Badge (e.g. Flagship Event)',
+      type: 'string',
+      initialValue: 'Flagship Event',
+      group: 'card',
+    }),
+    defineField({
+      name: 'cardImage',
+      title: 'Blog Card Cover Image',
+      type: 'image',
+      options: { hotspot: true },
+      fields: [{ name: 'alt', title: 'Alt Text', type: 'string' }],
+      group: 'card',
+    }),
+    defineField({
+      name: 'registrationUrl',
+      title: 'Registration URL',
+      type: 'url',
+      group: 'card',
+    }),
+    defineField({
+      name: 'regCloseISO',
+      title: 'Registration Close Date/Time (ISO)',
+      type: 'datetime',
+      group: 'card',
+    }),
+    defineField({
+      name: 'closedMessage',
+      title: 'Registration Closed Message',
+      type: 'string',
+      group: 'card',
+    }),
+    defineField({
+      name: 'showInBlogFeed',
+      title: 'Show Card on /blog (Events tab)',
+      type: 'boolean',
+      initialValue: true,
+      group: 'card',
+    }),
+
+    // Hero & Countdown
+    defineField({ name: 'heroSubtitle', title: 'Hero Lead Subtitle', type: 'string', group: 'hero' }),
+    defineField({ name: 'eventDateLabel', title: 'Event Date Label', type: 'string', group: 'hero' }),
+    defineField({ name: 'venueLabel', title: 'Venue Label', type: 'string', group: 'hero' }),
+    defineField({ name: 'eventStartISO', title: 'Event Start (ISO)', type: 'datetime', group: 'hero' }),
+    defineField({ name: 'eventEndISO', title: 'Event End (ISO)', type: 'datetime', group: 'hero' }),
+    defineField({ name: 'gradeRangeLabel', title: 'Grade Range Label', type: 'string', group: 'hero' }),
+    defineField({ name: 'heroPillars', title: 'Hero Pillars', type: 'array', of: [{ type: 'string' }], group: 'hero' }),
+    defineField({ name: 'heroPrimaryCta', title: 'Primary CTA Label', type: 'string', group: 'hero' }),
+    defineField({ name: 'heroSecondaryCta', title: 'Secondary CTA Label', type: 'string', group: 'hero' }),
+    defineField({ name: 'countdownHeading', title: 'Countdown Heading', type: 'string', group: 'hero' }),
+    defineField({ name: 'countdownStatusLabel', title: 'Countdown Status Line', type: 'string', group: 'hero' }),
+    defineField({ name: 'participationSchoolsCount', title: 'Participating Schools Count', type: 'number', group: 'hero' }),
+    defineField({ name: 'participationTeamsCount', title: 'Registered Teams Count', type: 'number', group: 'hero' }),
+    defineField({ name: 'participationStudentsCount', title: 'Participating Students Count', type: 'number', group: 'hero' }),
+    defineField({ name: 'participationAsOfLabel', title: 'Counter "As Of" Date Label', type: 'string', group: 'hero' }),
+    defineField({ name: 'schoolLogosHeading', title: 'School Logos Strip Heading', type: 'string', group: 'hero' }),
+    defineField({
+      name: 'schoolLogos',
+      title: 'Participating School Logos',
+      description: 'Upload school logos here as schools register — they scroll automatically in a single-line carousel.',
+      type: 'array',
+      group: 'hero',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            { name: 'name', title: 'School Name', type: 'string', validation: (Rule) => Rule.required() },
+            {
+              name: 'logo',
+              title: 'School Logo',
+              type: 'image',
+              options: { hotspot: true },
+              fields: [{ name: 'alt', title: 'Alt Text', type: 'string' }],
+              validation: (Rule) => Rule.required(),
+            },
+          ],
+          preview: { select: { title: 'name', media: 'logo' } },
+        },
+      ],
+    }),
+
+    // About & Clue Stage
+    defineField({ name: 'aboutHeading', title: 'About Section Heading', type: 'string', group: 'about' }),
+    defineField({ name: 'aboutSubtitle', title: 'About Section Subtitle', type: 'string', group: 'about' }),
+    defineField({
+      name: 'aboutPoints',
+      title: 'About Feature Cards',
+      type: 'array',
+      group: 'about',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            {
+              name: 'color',
+              title: 'Accent Color',
+              type: 'string',
+              options: { list: ['sky', 'gold', 'green'] },
+              validation: (Rule) => Rule.required(),
+            },
+            { name: 'title', title: 'Title', type: 'string', validation: (Rule) => Rule.required() },
+            { name: 'text', title: 'Description', type: 'text', rows: 3, validation: (Rule) => Rule.required() },
+          ],
+          preview: { select: { title: 'title', subtitle: 'color' } },
+        },
+      ],
+    }),
+    defineField({ name: 'clueStageHeading', title: 'Clue Stage Heading', type: 'string', group: 'about' }),
+    defineField({ name: 'clueStageDesc', title: 'Clue Stage Description', type: 'text', rows: 2, group: 'about' }),
+    defineField({
+      name: 'sampleClues',
+      title: 'Interactive Sample Clues',
+      type: 'array',
+      group: 'about',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            { name: 'question', title: 'Clue Question', type: 'text', rows: 2, validation: (Rule) => Rule.required() },
+            { name: 'options', title: '3 Answer Options', type: 'array', of: [{ type: 'string' }], validation: (Rule) => Rule.required().length(3) },
+            { name: 'correctIndex', title: 'Correct Option Index (0, 1, or 2)', type: 'number', validation: (Rule) => Rule.required().min(0).max(2) },
+            { name: 'explanation', title: 'Correct Answer Explanation', type: 'text', rows: 2, validation: (Rule) => Rule.required() },
+          ],
+          preview: { select: { title: 'question' } },
+        },
+      ],
+    }),
+    defineField({ name: 'triviaFacts', title: 'Fun Trivia Facts', type: 'array', of: [{ type: 'string' }], group: 'about' }),
+
+    // How It Works
+    defineField({ name: 'howItWorksHeading', title: 'How It Works Heading', type: 'string', group: 'howItWorks' }),
+    defineField({ name: 'step1Title', title: 'Step 1 Title', type: 'string', group: 'howItWorks' }),
+    defineField({ name: 'step1Desc', title: 'Step 1 Description', type: 'string', group: 'howItWorks' }),
+    defineField({ name: 'juniorLabel', title: 'Junior Category Label', type: 'string', group: 'howItWorks' }),
+    defineField({ name: 'juniorGrades', title: 'Junior Grades', type: 'string', group: 'howItWorks' }),
+    defineField({ name: 'seniorLabel', title: 'Senior Category Label', type: 'string', group: 'howItWorks' }),
+    defineField({ name: 'seniorGrades', title: 'Senior Grades', type: 'string', group: 'howItWorks' }),
+    defineField({ name: 'step2Title', title: 'Step 2 Title', type: 'string', group: 'howItWorks' }),
+    defineField({ name: 'step2Desc', title: 'Step 2 Description', type: 'text', rows: 2, group: 'howItWorks' }),
+    defineField({ name: 'step3Title', title: 'Step 3 Title', type: 'string', group: 'howItWorks' }),
+    defineField({ name: 'step3LinkLabel', title: 'Step 3 Link Label', type: 'string', group: 'howItWorks' }),
+    defineField({ name: 'step3LinkHref', title: 'Step 3 Link URL', type: 'url', group: 'howItWorks' }),
+    defineField({ name: 'step3DescAfterLink', title: 'Step 3 Copy Between Links', type: 'text', rows: 2, group: 'howItWorks' }),
+    defineField({ name: 'step3YoutubeLabel', title: 'Step 3 YouTube Link Label', type: 'string', group: 'howItWorks' }),
+    defineField({ name: 'step3YoutubeHref', title: 'Step 3 YouTube Link URL', type: 'url', group: 'howItWorks' }),
+    defineField({ name: 'step4Title', title: 'Step 4 Title', type: 'string', group: 'howItWorks' }),
+    defineField({ name: 'step4Bullets', title: 'Step 4 Bullets', type: 'array', of: [{ type: 'string' }], group: 'howItWorks' }),
+    defineField({ name: 'whyWorthItLabel', title: 'Callout Bold Label', type: 'string', group: 'howItWorks' }),
+    defineField({ name: 'whyWorthItText', title: 'Callout Description', type: 'text', rows: 2, group: 'howItWorks' }),
+    defineField({ name: 'prepareHeading', title: 'How to Prepare Heading', type: 'string', group: 'howItWorks' }),
+    defineField({ name: 'prepareSampleQuizNote', title: 'Sample Quiz PDF Note', type: 'text', rows: 2, group: 'howItWorks' }),
+    defineField({ name: 'prepareYoutubeNote', title: 'YouTube Prep Note', type: 'string', group: 'howItWorks' }),
+    defineField({
+      name: 'prepareOffers',
+      title: 'QQL Club Prep Offers',
+      type: 'array',
+      group: 'howItWorks',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            { name: 'tag', title: 'Offer Tag', type: 'string', validation: (Rule) => Rule.required() },
+            { name: 'price', title: 'Price', type: 'string', validation: (Rule) => Rule.required() },
+            { name: 'priceUnit', title: 'Price Unit', type: 'string', validation: (Rule) => Rule.required() },
+            { name: 'bullets', title: 'Bullet Points', type: 'array', of: [{ type: 'string' }] },
+            { name: 'ctaLabel', title: 'Button Label', type: 'string', validation: (Rule) => Rule.required() },
+            { name: 'ctaUrl', title: 'Button URL', type: 'url', validation: (Rule) => Rule.required() },
+            {
+              name: 'variant',
+              title: 'Button Color Variant',
+              type: 'string',
+              options: { list: ['gold', 'sky'] },
+              initialValue: 'gold',
+            },
+          ],
+          preview: { select: { title: 'tag', subtitle: 'price' } },
+        },
+      ],
+    }),
+
+    // Guest Quizmaster
+    defineField({ name: 'quizmasterHeading', title: 'Guest Quizmaster Heading', type: 'string', group: 'quizmaster' }),
+    defineField({ name: 'quizmasterLead', title: 'Guest Quizmaster Lead', type: 'string', group: 'quizmaster' }),
+    defineField({ name: 'quizmasterDesc', title: 'Guest Quizmaster Description', type: 'text', rows: 3, group: 'quizmaster' }),
+    defineField({ name: 'quizmasterBullets', title: 'Guest Quizmaster Rules', type: 'array', of: [{ type: 'string' }], group: 'quizmaster' }),
+    defineField({ name: 'quizmasterCloseDate', title: 'Submission Deadline Label', type: 'string', group: 'quizmaster' }),
+    defineField({ name: 'quizmasterCtaLabel', title: 'CTA Button Label', type: 'string', group: 'quizmaster' }),
+    defineField({ name: 'quizmasterFormUrl', title: 'Submission Form URL', type: 'url', group: 'quizmaster' }),
+    defineField({ name: 'quizmasterVisualNote', title: 'Side Card Note', type: 'text', rows: 2, group: 'quizmaster' }),
+
+    // Perks, Prizes & Partners (inline so no collision with global partner schema)
+    defineField({ name: 'perksHeading', title: 'Perks Heading', type: 'string', group: 'perksPrizes' }),
+    defineField({ name: 'teamPerks', title: 'Team Perks List', type: 'array', of: [{ type: 'string' }], group: 'perksPrizes' }),
+    defineField({ name: 'prizesHeading', title: 'Prizes Banner Heading', type: 'string', group: 'perksPrizes' }),
+    defineField({
+      name: 'prizes',
+      title: 'Prize Chips',
+      type: 'array',
+      group: 'perksPrizes',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            {
+              name: 'icon',
+              title: 'Icon',
+              type: 'string',
+              options: { list: ['cash', 'star', 'gift', 'audience', 'stalls'] },
+              validation: (Rule) => Rule.required(),
+            },
+            { name: 'text', title: 'Prize Text', type: 'string', validation: (Rule) => Rule.required() },
+            { name: 'spanFull', title: 'Span Full Width Row', type: 'boolean', initialValue: false },
+          ],
+          preview: { select: { title: 'text', subtitle: 'icon' } },
+        },
+      ],
+    }),
+    defineField({ name: 'partnersHeading', title: 'Partners Heading', type: 'string', group: 'perksPrizes' }),
+    defineField({
+      name: 'partners',
+      title: 'Event Partners & Logos',
+      description: 'Add partner logos directly here (does not affect the main site partner marquee).',
+      type: 'array',
+      group: 'perksPrizes',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            { name: 'name', title: 'Partner Name', type: 'string', validation: (Rule) => Rule.required() },
+            { name: 'role', title: 'Partner Role (e.g. Prize Partner)', type: 'string', validation: (Rule) => Rule.required() },
+            {
+              name: 'logo',
+              title: 'Partner Logo',
+              type: 'image',
+              options: { hotspot: true },
+              fields: [{ name: 'alt', title: 'Alt Text', type: 'string' }],
+            },
+            { name: 'websiteUrl', title: 'Website URL (Optional)', type: 'url' },
+          ],
+          preview: { select: { title: 'name', subtitle: 'role', media: 'logo' } },
+        },
+      ],
+    }),
+
+    // Registration & Watch
+    defineField({ name: 'onDayHeading', title: 'What’s Happening on the Day Heading', type: 'string', group: 'registerWatch' }),
+    defineField({ name: 'onDayNote', title: 'On the Day Schedule Note', type: 'text', rows: 2, group: 'registerWatch' }),
+    defineField({
+      name: 'onDayChallenges',
+      title: 'Special Prizes & Challenges',
+      type: 'array',
+      group: 'registerWatch',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            { name: 'num', title: 'Number', type: 'string', validation: (Rule) => Rule.required() },
+            { name: 'title', title: 'Challenge Title', type: 'string', validation: (Rule) => Rule.required() },
+            { name: 'desc', title: 'Description', type: 'text', rows: 3, validation: (Rule) => Rule.required() },
+          ],
+          preview: { select: { title: 'title', subtitle: 'num' } },
+        },
+      ],
+    }),
+    defineField({ name: 'registerHeading', title: 'Registration Heading', type: 'string', group: 'registerWatch' }),
+    defineField({ name: 'earlyBirdFee', title: 'Early Bird Fee', type: 'string', group: 'registerWatch' }),
+    defineField({ name: 'earlyBirdLabel', title: 'Early Bird Active Label', type: 'string', group: 'registerWatch' }),
+    defineField({ name: 'earlyBirdClosedLabel', title: 'Early Bird Closed Label', type: 'string', group: 'registerWatch' }),
+    defineField({ name: 'earlyBirdCloseISO', title: 'Early Bird Close Date/Time (ISO)', type: 'datetime', group: 'registerWatch' }),
+    defineField({ name: 'fee', title: 'Regular Fee Amount', type: 'string', group: 'registerWatch' }),
+    defineField({ name: 'regularLabel', title: 'Regular Tier Label', type: 'string', group: 'registerWatch' }),
+    defineField({ name: 'feeUnitLabel', title: 'Fee Unit Label', type: 'string', group: 'registerWatch' }),
+    defineField({ name: 'registerCloseNote', title: 'Close Date Note', type: 'string', group: 'registerWatch' }),
+    defineField({ name: 'registerIncludesNote', title: 'Includes Note', type: 'text', rows: 2, group: 'registerWatch' }),
+    defineField({ name: 'registerCtaLabel', title: 'Registration CTA Label', type: 'string', group: 'registerWatch' }),
+    defineField({ name: 'schoolsHeading', title: 'Schools Box Heading', type: 'string', group: 'registerWatch' }),
+    defineField({ name: 'schoolsLead', title: 'Schools Box Lead', type: 'string', group: 'registerWatch' }),
+    defineField({ name: 'schoolsCopy', title: 'Schools Box Description', type: 'text', rows: 2, group: 'registerWatch' }),
+    defineField({ name: 'watchHeading', title: 'Watch Section Heading', type: 'string', group: 'registerWatch' }),
+    defineField({ name: 'watchDesc', title: 'Watch Section Description', type: 'text', rows: 2, group: 'registerWatch' }),
+    defineField({ name: 'watchBullets', title: 'Watch Highlights', type: 'array', of: [{ type: 'string' }], group: 'registerWatch' }),
+    defineField({ name: 'youtubeShortId', title: 'Primary YouTube Short ID', type: 'string', group: 'registerWatch' }),
+    defineField({ name: 'youtubeShortUrl', title: 'Primary YouTube Short URL', type: 'url', group: 'registerWatch' }),
+    defineField({
+      name: 'watchVideos',
+      title: 'Watch Section Videos',
+      type: 'array',
+      group: 'registerWatch',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            { name: 'id', title: 'YouTube Video / Short ID', type: 'string', validation: (Rule) => Rule.required() },
+            { name: 'url', title: 'YouTube URL', type: 'url', validation: (Rule) => Rule.required() },
+            { name: 'title', title: 'Caption Title', type: 'string', validation: (Rule) => Rule.required() },
+            {
+              name: 'aspect',
+              title: 'Video Orientation',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Portrait (9:16 Short)', value: 'portrait' },
+                  { title: 'Landscape (16:9 Video)', value: 'landscape' },
+                ],
+              },
+              initialValue: 'portrait',
+            },
+          ],
+          preview: { select: { title: 'title', subtitle: 'id' } },
+        },
+      ],
+    }),
+    defineField({ name: 'watchCtaLabel', title: 'Watch CTA Label', type: 'string', group: 'registerWatch' }),
+    defineField({ name: 'watchCtaUrl', title: 'Watch CTA URL', type: 'url', group: 'registerWatch' }),
+    defineField({ name: 'highlightsHeading', title: 'Previous Edition Highlights Heading', type: 'string', group: 'registerWatch' }),
+    defineField({ name: 'highlightsSubtitle', title: 'Highlights Subtitle', type: 'string', group: 'registerWatch' }),
+    defineField({
+      name: 'previousHighlights',
+      title: 'Previous Edition Photographs',
+      type: 'array',
+      group: 'registerWatch',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            {
+              name: 'image',
+              title: 'Photograph',
+              type: 'image',
+              options: { hotspot: true },
+              fields: [{ name: 'alt', title: 'Alt Text', type: 'string' }],
+              validation: (Rule) => Rule.required(),
+            },
+            { name: 'caption', title: 'Optional Caption', type: 'string' },
+          ],
+          preview: { select: { title: 'caption', media: 'image' } },
+        },
+      ],
+    }),
+    defineField({ name: 'testimonialsHeading', title: 'Testimonials Ticker Heading', type: 'string', group: 'registerWatch' }),
+    defineField({
+      name: 'testimonials',
+      title: 'Testimonials',
+      type: 'array',
+      group: 'registerWatch',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            { name: 'quote', title: 'Quote', type: 'text', rows: 3, validation: (Rule) => Rule.required() },
+            { name: 'attribution', title: 'Attribution', type: 'string', validation: (Rule) => Rule.required() },
+          ],
+          preview: { select: { title: 'attribution', subtitle: 'quote' } },
+        },
+      ],
+    }),
+
+    // FAQ (inline so no collision with global faq schema)
+    defineField({ name: 'faqHeading', title: 'FAQ Heading', type: 'string', group: 'faq' }),
+    defineField({ name: 'faqLead', title: 'FAQ Lead Copy', type: 'string', group: 'faq' }),
+    defineField({ name: 'faqHelperTitle', title: 'Helper Card Title', type: 'string', group: 'faq' }),
+    defineField({
+      name: 'faqItems',
+      title: 'Event FAQ Items',
+      type: 'array',
+      group: 'faq',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            { name: 'question', title: 'Question', type: 'string', validation: (Rule) => Rule.required() },
+            {
+              name: 'category',
+              title: 'Category',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Teams', value: 'teams' },
+                  { title: 'Quiz Day & Prep', value: 'quiz-day' },
+                  { title: 'Registration', value: 'registration' },
+                ],
+                layout: 'radio',
+              },
+              validation: (Rule) => Rule.required(),
+            },
+            { name: 'answer', title: 'Answer', type: 'text', rows: 4, validation: (Rule) => Rule.required() },
+            { name: 'inlineLinkLabel', title: 'Leading Inline Link Label (Optional)', type: 'string' },
+            { name: 'inlineLinkHref', title: 'Leading Inline Link URL (Optional)', type: 'url' },
+            { name: 'actionLabel', title: 'Bottom Action Link Label (Optional)', type: 'string' },
+            { name: 'actionHref', title: 'Bottom Action Link URL (Optional)', type: 'url' },
+          ],
+          preview: { select: { title: 'question', subtitle: 'category' } },
+        },
+      ],
+    }),
+  ],
+  preview: {
+    select: {
+      title: 'title',
+      subtitle: 'status',
+      media: 'cardImage',
+    },
+  },
+});
