@@ -6,8 +6,8 @@
       "permanent": false
     },
     {
-      "source": "/blog/qshala-quriosity-quiz-qqq-2027",
-      "destination": "/blog/qqq-2027",
+      "source": "/blog/qqq-2027",
+      "destination": "/blog/qshala-quriosity-quiz-qqq-2027",
       "permanent": true
     }
   ],

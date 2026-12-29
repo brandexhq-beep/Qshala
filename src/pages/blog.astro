@@ -92,21 +92,21 @@ const flagshipCards = (Array.isArray(flagshipEvents) ? flagshipEvents : []).map(
     readTime: fe.status === 'Completed' ? 'Completed' : (fe.cardBadge || 'Flagship Event'),
     summary: fe.cardSummary || `${fe.eventDateLabel || ''} — View event details, prizes, and registration.`.trim(),
     image: fe.cardImage ? getImageUrl(fe.cardImage, 600, 400) : DEFAULT_POST_IMAGE,
-    landingPageUrl: isQqq ? '/blog/qqq-2027' : `/blog/${slugStr}`,
+    landingPageUrl: isQqq ? '/blog/qshala-quriosity-quiz-qqq-2027' : `/blog/${slugStr}`,
     sortDate: getPostTimestamp({ isoDate: fe.eventStartISO, _createdAt: fe._createdAt }),
   };
 });
 
-const hasQqqFlagship = flagshipCards.some((c: any) => c.landingPageUrl === '/blog/qqq-2027' || c.slug.includes('qqq-2027'));
+const hasQqqFlagship = flagshipCards.some((c: any) => c.landingPageUrl === '/blog/qshala-quriosity-quiz-qqq-2027' || c.slug.includes('qqq-2027'));
 if (!hasQqqFlagship) {
   flagshipCards.unshift({
-    slug: 'flagship-qqq-2027',
+    slug: 'flagship-qshala-quriosity-quiz-qqq-2027',
     title: 'QShala Quriosity Quiz 2027',
     category: 'Events' as const,
     readTime: 'Flagship Event',
     summary: 'Bengaluru’s flagship inter-school quiz for Grades 4 to 9 at NIMHANS Convention Centre — details, prizes, guest quizmaster, and registration.',
     image: DEFAULT_POST_IMAGE,
-    landingPageUrl: '/blog/qqq-2027',
+    landingPageUrl: '/blog/qshala-quriosity-quiz-qqq-2027',
     sortDate: new Date('2027-01-23T09:00:00+05:30').getTime(),
   });
 }
