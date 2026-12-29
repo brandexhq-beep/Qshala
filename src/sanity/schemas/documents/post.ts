@@ -49,6 +49,12 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'landingPageUrl',
+      title: 'Dedicated Landing Page URL (Optional)',
+      type: 'string',
+      description: 'e.g. /blog/qqq-2027 — when set, clicking this card on /blog opens the dedicated landing page.',
+    }),
+    defineField({
       name: 'readTime',
       title: 'Read Time or Badge (e.g. 5 min read, Photo Gallery)',
       type: 'string',

@@ -62,16 +62,19 @@ const blogCaseStudies = caseStudies
     sortDate: getPostTimestamp(cs),
   }));
 
-const formattedStandardPosts = cmsPosts.map((p: any) => ({
-  slug: typeof p.slug === 'string' ? p.slug : p.slug?.current || '',
-  title: p.title,
-  category: (p.category === 'Events' ? 'Events' : (p.category === 'Report' || p.category === 'Event Report') ? 'Report' : 'Blog') as any,
-  readTime: p.readTime || '5 min read',
-  summary: p.summary || '',
-  image: resolvePostImage(p),
-  landingPageUrl: p.landingPageUrl || undefined,
-  sortDate: getPostTimestamp(p),
-}));
+const formattedStandardPosts = cmsPosts.map((p: any) => {
+  const slugStr = typeof p.slug === 'string' ? p.slug : p.slug?.current || '';
+  return {
+    slug: slugStr,
+    title: p.title,
+    category: (p.category === 'Events' ? 'Events' : (p.category === 'Report' || p.category === 'Event Report') ? 'Report' : 'Blog') as any,
+    readTime: p.readTime || '5 min read',
+    summary: p.summary || '',
+    image: resolvePostImage(p),
+    landingPageUrl: p.landingPageUrl || (slugStr === 'the-qshala-quriosity-quiz-is-back-bengalurus-inter-school-quiz-returns-on-23-january-2027' ? '/blog/qqq-2027' : undefined),
+    sortDate: getPostTimestamp(p),
+  };
+});
 
 // Reverse chronological order: latest first. Sort by publication date, falling back to creation date.
 const formattedPosts: BlogPost[] = [...blogCaseStudies, ...formattedStandardPosts]
