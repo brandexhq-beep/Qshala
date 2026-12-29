@@ -1,0 +1,74 @@
+---
+import type { QQQLandingPageData } from '../../../lib/events/qqq-2027/types';
+import { resolveImageUrl } from '../../../lib/events/qqq-2027/sanity';
+
+interface Props {
+  page: QQQLandingPageData;
+}
+
+const { page } = Astro.props;
+const photos = (page.previousHighlights ?? []).filter((p) => Boolean(resolveImageUrl(p.image, { width: 800 })));
+---
+
+<section id="highlights" class="section highlights-section" aria-labelledby="highlights-heading">
+  <div class="container">
+    <div class="highlights-header-row">
+      <div class="highlights-copy">
+        <h2 class="section-title highlights-title" id="highlights-heading">
+          {page.highlightsHeading}
+        </h2>
+        <p class="highlights-subtitle">{page.highlightsSubtitle}</p>
+      </div>
+
+      {photos.length > 1 && (
+        <div class="watch-carousel-controls" aria-label="Highlights gallery controls">
+          <button
+            type="button"
+            id="highlights-prev-btn"
+            class="watch-carousel-btn"
+            aria-label="Previous highlight photograph"
+            disabled
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="highlights-next-btn"
+            class="watch-carousel-btn"
+            aria-label="Next highlight photograph"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      )}
+    </div>
+
+    {photos.length > 0 ? (
+      <div class="highlights-carousel" id="highlights-carousel">
+        <div class="highlights-carousel-track" id="highlights-carousel-track">
+          {photos.map((photo) => (
+            <figure class="highlight-card">
+              <div class="highlight-frame">
+                <img
+                  src={resolveImageUrl(photo.image, { width: 800 })}
+                  alt={photo.alt || photo.caption || 'QShala Quriosity Quiz highlight'}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              {photo.caption && <figcaption class="highlight-caption">{photo.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      </div>
+    ) : (
+      <div class="highlights-empty-state">
+        <p>Previous edition photographs will appear here once uploaded in Sanity Studio.</p>
+      </div>
+    )}
+  </div>
+</section>

@@ -1,0 +1,82 @@
+---
+import { QQQ_CONFIG } from '../../../lib/events/qqq-2027/qqq2027';
+import type { SiteSettingsData } from '../../../lib/events/qqq-2027/types';
+
+interface Props {
+  settings: SiteSettingsData;
+}
+
+const { settings } = Astro.props;
+const filteredNavItems = (settings.navItems || []).filter(
+  (item) => !['home', 'about'].includes(item.label.trim().toLowerCase())
+);
+---
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="/" class="brand-logo" aria-label="QShala Home">
+      <img
+        src={QQQ_CONFIG.assets.logo}
+        alt="QShala — Questions, Quriosity, Quests"
+        width="140"
+        height="38"
+        loading="eager"
+      />
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="/blog" class="nav-link" style="opacity:0.75;font-size:0.85em;">&larr; QShala Events</a>
+      {filteredNavItems.map((item, idx) => (
+        <a
+          href={item.href}
+          class={`nav-link${idx === 0 ? ' active' : ''}`}
+          data-section={item.id}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="nav-actions">
+      <a
+        href={settings.registrationUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-gold btn-sm register-cta"
+      >
+        Register
+      </a>
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobile-menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <nav class="mobile-drawer-panel" aria-label="Mobile navigation">
+    <a href="/blog" class="mobile-drawer-link">&larr; Back to QShala Events</a>
+    {filteredNavItems.map((item) => (
+      <a href={item.href} class="mobile-drawer-link">{item.label}</a>
+    ))}
+    <a
+      href={settings.registrationUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-gold register-cta mobile-register-cta"
+    >
+      Register Now
+    </a>
+  </nav>
+</div>

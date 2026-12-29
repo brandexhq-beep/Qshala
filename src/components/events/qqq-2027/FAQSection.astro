@@ -1,0 +1,92 @@
+---
+import { QQQ_CONFIG } from '../../../lib/events/qqq-2027/qqq2027';
+import type { QQQLandingPageData, SiteSettingsData } from '../../../lib/events/qqq-2027/types';
+
+interface Props {
+  settings: SiteSettingsData;
+  page: QQQLandingPageData;
+}
+
+const { settings, page } = Astro.props;
+---
+
+<section id="faq" class="section section-sky" aria-labelledby="faq-heading">
+  <div class="container">
+    <div class="faq-layout">
+      <div class="faq-sidebar">
+        <h2 class="section-title faq-heading" id="faq-heading">{page.faqHeading}</h2>
+        <p class="card-text faq-lead">{page.faqLead}</p>
+
+        <div class="faq-filters" role="group" aria-label="Filter questions by topic">
+          <button type="button" class="faq-filter-btn active" data-faq-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="faq-filter-btn" data-faq-filter="teams" aria-pressed="false">Teams</button>
+          <button type="button" class="faq-filter-btn" data-faq-filter="quiz-day" aria-pressed="false">Quiz Day &amp; Prep</button>
+          <button type="button" class="faq-filter-btn" data-faq-filter="registration" aria-pressed="false">Registration</button>
+        </div>
+
+        <div class="faq-helper-card">
+          <img
+            src="/images/qqq-2027/qt/qt-curious.svg"
+            alt=""
+            class="faq-helper-qt"
+            width="84"
+            height="84"
+            decoding="async"
+          />
+          <div>
+            <p class="faq-helper-title">{page.faqHelperTitle}</p>
+            <a href={`mailto:${settings.email}`} class="inline-link">{settings.email}</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-list" id="faq-list">
+        {page.faqItems.map((item, idx) => (
+          <details class="faq-item" name="qqq-faq" data-faq-cat={item.category} open={idx === 0}>
+            <summary class="faq-summary">
+              <span>{item.question}</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-panel">
+              <div class="faq-panel-copy">
+                <p>
+                  {item.inlineLinkLabel && item.inlineLinkHref && (
+                    <a
+                      href={item.inlineLinkHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-link"
+                    >
+                      {item.inlineLinkLabel}
+                    </a>
+                  )}
+                  {item.answer}
+                </p>
+                {item.actionHref && item.actionLabel && (
+                  <p class="faq-action-row">
+                    <a
+                      href={item.actionHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-link"
+                    >
+                      {item.actionLabel}
+                    </a>
+                  </p>
+                )}
+              </div>
+              <img
+                src={QQQ_CONFIG.assets.qtPeek2}
+                alt=""
+                class="faq-qt-peek"
+                width="64"
+                height="64"
+                decoding="async"
+              />
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

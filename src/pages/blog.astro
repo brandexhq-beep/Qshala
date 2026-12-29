@@ -69,6 +69,7 @@ const formattedStandardPosts = cmsPosts.map((p: any) => ({
   readTime: p.readTime || '5 min read',
   summary: p.summary || '',
   image: resolvePostImage(p),
+  landingPageUrl: p.landingPageUrl || undefined,
   sortDate: getPostTimestamp(p),
 }));
 

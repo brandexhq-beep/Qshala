@@ -1,0 +1,67 @@
+---
+import type { QQQLandingPageData } from '../../../lib/events/qqq-2027/types';
+
+interface Props {
+  page: QQQLandingPageData;
+}
+
+const { page } = Astro.props;
+---
+
+<section id="prepare" class="section prepare-band" aria-labelledby="prepare-heading">
+  <div class="container">
+    <div class="prepare-strip">
+      <div class="prepare-free-col">
+        <p class="prepare-eyebrow">Included &amp; Free</p>
+        <h2 class="section-title prepare-title" id="prepare-heading">{page.prepareHeading}</h2>
+        <ul class="prepare-bullets">
+          <li>
+            <strong>Sample Quiz PDF</strong> — {page.prepareSampleQuizNote}
+          </li>
+          <li>
+            <strong>QShala Kids YouTube Channel</strong> — {page.prepareYoutubeNote}{' '}
+            <a
+              href={page.step3YoutubeHref || 'https://www.youtube.com/@QShalaKids'}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-link"
+            >
+              YouTube
+            </a>.
+          </li>
+        </ul>
+      </div>
+
+      <div class="prepare-offers-col">
+        <p class="prepare-eyebrow">Optional QQL Club Add-Ons (Special QQQ Price)</p>
+        <div class="prepare-offers-list">
+          {page.prepareOffers.map((offer) => (
+            <div class="offer-row">
+              <div class="offer-row-head">
+                <span class={`offer-tag ${offer.variant === 'sky' ? 'offer-tag-sky' : ''}`}>
+                  {offer.tag}
+                </span>
+                <span class="offer-price">
+                  {offer.price} <small>{offer.priceUnit}</small>
+                </span>
+              </div>
+              <ul class="offer-mini-list">
+                {offer.bullets.map((bullet) => (
+                  <li>{bullet}</li>
+                ))}
+              </ul>
+              <a
+                href={offer.ctaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={`btn ${offer.variant === 'sky' ? 'btn-sky-comic' : 'btn-gold-comic'} offer-btn`}
+              >
+                {offer.ctaLabel}
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

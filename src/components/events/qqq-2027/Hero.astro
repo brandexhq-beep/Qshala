@@ -1,0 +1,80 @@
+---
+import { QQQ_CONFIG } from '../../../lib/events/qqq-2027/qqq2027';
+import type { QQQLandingPageData, SiteSettingsData } from '../../../lib/events/qqq-2027/types';
+
+interface Props {
+  settings: SiteSettingsData;
+  page: QQQLandingPageData;
+}
+
+const { settings, page } = Astro.props;
+---
+
+<section id="home" class="hero">
+  <button type="button" class="hero-deco hero-deco-spark" aria-label="No syllabus to memorise">
+    <img src="/images/qqq-2027/elements/asset-6.svg" alt="" width="74" height="79" decoding="async" />
+    <span class="hero-deco-tip" role="tooltip">No syllabus to memorise</span>
+  </button>
+
+  <button type="button" class="hero-deco hero-deco-puzzle" aria-label="Teams of 3 from the same school">
+    <img src="/images/qqq-2027/elements/asset-3.svg" alt="" width="92" height="76" decoding="async" />
+    <span class="hero-deco-tip" role="tooltip">Teams of 3 from the same school</span>
+  </button>
+
+  <button type="button" class="hero-deco hero-deco-card" aria-label="Work out clues together">
+    <img src="/images/qqq-2027/elements/asset-9.svg" alt="" width="74" height="81" decoding="async" />
+    <span class="hero-deco-tip" role="tooltip">Work out clues together</span>
+  </button>
+
+    <button type="button" class="hero-deco hero-deco-puzzle-2" aria-label="Junior Grades 4 to 6 and Senior Grades 7 to 9">
+      <img src="/images/qqq-2027/elements/asset-4.svg" alt="" width="72" height="59" decoding="async" />
+      <span class="hero-deco-tip" role="tooltip">Junior (4 to 6) &amp; Senior (7 to 9)</span>
+    </button>
+
+    <div class="hero-float-pillars" aria-hidden="true">
+      {page.heroPillars.map((pillar, idx) => (
+        <span class={`hero-float-pill hero-float-pill-${idx + 1}`}>{pillar}</span>
+      ))}
+    </div>
+
+    <div class="container hero-centered">
+    <h1 class="sr-only">{settings.pageTitle}</h1>
+
+    <div class="hero-emblem-stage">
+      <img
+        src={QQQ_CONFIG.assets.qqqLogo}
+        alt="QShala Quriosity Quiz 2.0 — 2027 Edition"
+        class="hero-qqq-emblem"
+        width="430"
+        height="351"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+
+    <p class="hero-lead">{page.heroSubtitle}</p>
+
+    <div class="hero-pass-strip" aria-label="Event details">
+      <span>{page.eventDateLabel}</span>
+      <span class="pass-divider" aria-hidden="true"></span>
+      <span>{page.venueLabel}</span>
+      <span class="pass-divider" aria-hidden="true"></span>
+      <span>{page.gradeRangeLabel}</span>
+    </div>
+
+    <div class="hero-cta-row">
+      <a
+        href={settings.registrationUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-gold btn-lg register-cta hero-register-btn"
+      >
+        {page.heroPrimaryCta}
+      </a>
+      <a href="#how-it-works" class="btn btn-outline btn-lg">
+        {page.heroSecondaryCta}
+      </a>
+    </div>
+  </div>
+</section>

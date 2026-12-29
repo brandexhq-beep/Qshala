@@ -1,0 +1,29 @@
+---
+import type { QQQLandingPageData } from '../../../lib/events/qqq-2027/types';
+
+interface Props {
+  page: QQQLandingPageData;
+}
+
+const { page } = Astro.props;
+const items = page.testimonials ?? [];
+---
+
+{items.length > 0 && (
+  <section id="testimonials" class="testimonials-ticker-band" aria-labelledby="testimonials-heading">
+    <div class="container">
+      <p class="testimonials-kicker" id="testimonials-heading">{page.testimonialsHeading}</p>
+    </div>
+
+    <div class="testimonials-marquee-viewport">
+      <div class="testimonials-marquee-track">
+        {[...items, ...items].map((item, idx) => (
+          <blockquote class="testimonial-ticker-item" aria-hidden={idx >= items.length ? 'true' : undefined}>
+            <span class="testimonial-quote">“{item.quote}”</span>
+            <cite class="testimonial-author">— {item.attribution}</cite>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

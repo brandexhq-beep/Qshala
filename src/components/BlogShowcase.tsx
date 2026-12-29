@@ -9,6 +9,7 @@ export interface BlogPost {
   image: string;
   date?: string;
   photoCount?: number;
+  landingPageUrl?: string;
 }
 
 const ALL_BLOG_POSTS: BlogPost[] = [
@@ -92,6 +93,7 @@ export default function BlogShowcase({ initialPosts }: BlogShowcaseProps = {}) {
         ) : (
           visiblePosts.map((post) => {
             const isEvent = post.category === 'Events';
+            const postHref = post.landingPageUrl || `/blog/${post.slug}`;
 
             return (
               <article 
@@ -99,7 +101,7 @@ export default function BlogShowcase({ initialPosts }: BlogShowcaseProps = {}) {
                 className="rounded-3xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden group"
               >
                 {post.image && (
-                  <a href={`/blog/${post.slug}`} className="block h-52 w-full overflow-hidden shrink-0 bg-slate-100 relative">
+                  <a href={postHref} className="block h-52 w-full overflow-hidden shrink-0 bg-slate-100 relative">
                     <img 
                       src={post.image} 
                       alt={post.title} 
@@ -127,7 +129,7 @@ export default function BlogShowcase({ initialPosts }: BlogShowcaseProps = {}) {
                       )}
                     </div>
 
-                    <a href={`/blog/${post.slug}`}>
+                    <a href={postHref}>
                       <h2 className="text-xl font-black font-heading group-hover:text-[#30B2E7] transition-colors leading-snug text-slate-900 line-clamp-2">
                         {post.title}
                       </h2>
@@ -141,7 +143,7 @@ export default function BlogShowcase({ initialPosts }: BlogShowcaseProps = {}) {
                   {/* Clean Action Button */}
                   <div className="pt-4 border-t border-slate-100 flex items-center justify-end">
                     <a
-                      href={`/blog/${post.slug}`}
+                      href={postHref}
                       className="px-5 py-2.5 rounded-full bg-[#FDB913] hover:bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider font-heading shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all inline-flex items-center gap-1.5 min-h-[44px]"
                     >
                       <span>Read</span>

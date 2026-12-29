@@ -1,0 +1,43 @@
+---
+import { QQQ_CONFIG } from '../../../lib/events/qqq-2027/qqq2027';
+import type { SiteSettingsData } from '../../../lib/events/qqq-2027/types';
+
+interface Props {
+  settings: SiteSettingsData;
+}
+
+const { settings } = Astro.props;
+---
+
+<aside class="qt-companion" id="qt-companion" aria-label="QT Quiz Companion">
+  <div class="qt-companion-bubble hidden" id="qt-companion-bubble" role="status" aria-live="polite">
+    <p class="qt-companion-text" id="qt-companion-text">Ready to test your curiosity?</p>
+    <div class="qt-companion-contact">
+      <span class="qt-companion-contact-title">Get in touch</span>
+      <a href={`mailto:${settings.email}`} class="inline-link qt-companion-link">
+        {settings.email}
+      </a>
+      <a href={`tel:${settings.phoneHref}`} class="inline-link qt-companion-link">
+        {settings.phoneDisplay}
+      </a>
+    </div>
+  </div>
+  <button
+    type="button"
+    class="qt-companion-btn"
+    id="qt-companion-toggle"
+    aria-expanded="false"
+    aria-controls="qt-companion-bubble"
+    aria-label="Toggle QT mascot tip"
+  >
+    <img
+      src={QQQ_CONFIG.assets.qtHero}
+      alt=""
+      class="qt-companion-img"
+      id="qt-companion-img"
+      width="72"
+      height="72"
+      decoding="async"
+    />
+  </button>
+</aside>

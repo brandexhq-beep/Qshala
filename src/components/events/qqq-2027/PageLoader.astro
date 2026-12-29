@@ -1,0 +1,30 @@
+---
+import { QQQ_CONFIG } from '../../../lib/events/qqq-2027/qqq2027';
+---
+
+<div class="page-loader" id="page-loader" aria-hidden="true">
+  <div class="page-loader-inner">
+    <img
+      src={QQQ_CONFIG.assets.qqqLogo}
+      alt=""
+      class="page-loader-logo"
+      width="210"
+      height="172"
+      decoding="sync"
+    />
+
+    <div class="page-loader-dots" aria-hidden="true">
+      <span class="loader-dot loader-dot-sky"></span>
+      <span class="loader-dot loader-dot-gold"></span>
+      <span class="loader-dot loader-dot-green"></span>
+    </div>
+  </div>
+</div>
+
+<noscript>
+  <style>
+    .page-loader {
+      display: none !important;
+    }
+  </style>
+</noscript>

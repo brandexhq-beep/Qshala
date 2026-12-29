@@ -1,0 +1,75 @@
+---
+import type { QQQLandingPageData } from '../../../lib/events/qqq-2027/types';
+
+interface Props {
+  page: QQQLandingPageData;
+}
+
+const { page } = Astro.props;
+---
+
+<section id="how-it-works" class="section section-cream">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">{page.howItWorksHeading}</h2>
+    </div>
+
+    <div class="grid-4">
+      <article class="q-card step-card">
+        <span class="step-num bg-sky">1</span>
+        <h3 class="card-title">{page.step1Title}</h3>
+        <p class="card-text">{page.step1Desc}</p>
+        <div class="category-pills">
+          <div class="cat-pill"><span>{page.juniorLabel}</span><span class="cat-grades-sky">{page.juniorGrades}</span></div>
+          <div class="cat-pill"><span>{page.seniorLabel}</span><span class="cat-grades-green">{page.seniorGrades}</span></div>
+        </div>
+      </article>
+
+      <article class="q-card step-card">
+        <span class="step-num bg-gold">2</span>
+        <h3 class="card-title">{page.step2Title}</h3>
+        <p class="card-text">{page.step2Desc}</p>
+      </article>
+
+      <article class="q-card step-card">
+        <span class="step-num bg-green">3</span>
+        <h3 class="card-title">{page.step3Title}</h3>
+        <ul class="step-list">
+          <li><strong>Sample Quiz PDF</strong> emailed after registration so you can get a feel for the question style and format.</li>
+          <li>
+            <a href={page.step3LinkHref} target="_blank" rel="noopener noreferrer" class="inline-link">
+              {page.step3LinkLabel}
+            </a>{' '}
+            for daily practice.
+          </li>
+          <li>
+            Explore the <strong>QQL Club</strong> offers below.
+          </li>
+          <li>
+            Watch{' '}
+            <a href={page.step3YoutubeHref} target="_blank" rel="noopener noreferrer" class="inline-link">
+              {page.step3YoutubeLabel}
+            </a>!
+          </li>
+        </ul>
+      </article>
+
+      <article class="q-card step-card">
+        <span class="step-num bg-sky">4</span>
+        <h3 class="card-title">{page.step4Title}</h3>
+        <ul class="step-list">
+          {page.step4Bullets.map((bullet) => (
+            <li>{bullet}</li>
+          ))}
+        </ul>
+      </article>
+    </div>
+
+    <div class="why-callout">
+      <span class="trivia-coin" aria-hidden="true">★</span>
+      <p>
+        <strong>{page.whyWorthItLabel}</strong> {page.whyWorthItText}
+      </p>
+    </div>
+  </div>
+</section>

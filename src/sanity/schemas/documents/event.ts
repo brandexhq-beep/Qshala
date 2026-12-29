@@ -62,6 +62,24 @@ export default defineType({
       initialValue: 'Bengaluru / Online',
     }),
     defineField({
+      name: 'status',
+      title: 'Event Status',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Upcoming', value: 'Upcoming' },
+          { title: 'Completed', value: 'Completed' },
+        ],
+      },
+      initialValue: 'Upcoming',
+    }),
+    defineField({
+      name: 'landingPageUrl',
+      title: 'Dedicated Landing Page URL (Optional)',
+      type: 'string',
+      description: 'e.g. /blog/qqq-2027 — when set, clicking this event card links directly to its flagship landing page.',
+    }),
+    defineField({
       name: 'isPrivate',
       title: 'Private / Closed Event?',
       type: 'boolean',

@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Footer from '../../components/Footer.astro';
+import Navbar from '../../components/events/qqq-2027/Navbar.astro';
+import Hero from '../../components/events/qqq-2027/Hero.astro';
+import CountdownBand from '../../components/events/qqq-2027/CountdownBand.astro';
+import ParticipationStrip from '../../components/events/qqq-2027/ParticipationStrip.astro';
+import AboutSection from '../../components/events/qqq-2027/AboutSection.astro';
+import QTClueStage from '../../components/events/qqq-2027/QTClueStage.astro';
+import HowItWorks from '../../components/events/qqq-2027/HowItWorks.astro';
+import HowToPrepare from '../../components/events/qqq-2027/HowToPrepare.astro';
+import GuestQuizmaster from '../../components/events/qqq-2027/GuestQuizmaster.astro';
+import PerksAndPrizes from '../../components/events/qqq-2027/PerksAndPrizes.astro';
+import Partners from '../../components/events/qqq-2027/Partners.astro';
+import RegisterSection from '../../components/events/qqq-2027/RegisterSection.astro';
+import WhatHappensOnTheDay from '../../components/events/qqq-2027/WhatHappensOnTheDay.astro';
+import WatchSection from '../../components/events/qqq-2027/WatchSection.astro';
+import PreviousHighlights from '../../components/events/qqq-2027/PreviousHighlights.astro';
+import TestimonialsTicker from '../../components/events/qqq-2027/TestimonialsTicker.astro';
+import FAQSection from '../../components/events/qqq-2027/FAQSection.astro';
+import QTCompanion from '../../components/events/qqq-2027/QTCompanion.astro';
+import MobileStickyCta from '../../components/events/qqq-2027/MobileStickyCta.astro';
+import { getQQQContent } from '../../lib/events/qqq-2027/qqqContent';
+import '../../styles/events/qqq-2027/tokens.css';
+import '../../styles/events/qqq-2027/global.css';
+
+const content = await getQQQContent();
+const { settings, page } = content;
+
+const qqqEventSchema = {
+  "@type": "Event",
+  "@id": "https://qshala.com/blog/qqq-2027#event",
+  "name": settings.siteName || "QShala Quriosity Quiz 2027",
+  "description": settings.description || "Bengaluru's flagship inter-school general knowledge quiz for students in Grades 4 to 9, hosted by QShala.",
+  "startDate": "2027-01-23T09:00:00+05:30",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "location": {
+    "@type": "Place",
+    "name": "NIMHANS Convention Centre",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Bengaluru",
+      "addressRegion": "Karnataka",
+      "addressCountry": "IN"
+    }
+  },
+  "organizer": {
+    "@id": "https://qshala.com/#organization"
+  },
+  "url": "https://qshala.com/blog/qqq-2027"
+};
+---
+
+<BaseLayout
+  title={`${settings.siteName || "QShala Quriosity Quiz 2027"} | Bengaluru Inter-School Quiz`}
+  description={settings.description || "Bengaluru's flagship inter-school general knowledge quiz for students in Grades 4 to 9, hosted by QShala."}
+  canonical="https://qshala.com/blog/qqq-2027"
+  breadcrumbs={[
+    { name: "Home", item: "/" },
+    { name: "Blog & Events", item: "/blog" },
+    { name: "QQQ 2027", item: "/blog/qqq-2027" }
+  ]}
+  schema={qqqEventSchema}
+>
+  <div class="qqq-2027-page">
+    <Navbar settings={settings} />
+    <main id="main-content">
+      <Hero settings={settings} page={page} />
+      <CountdownBand settings={settings} page={page} />
+      <ParticipationStrip page={page} />
+      <AboutSection page={page} />
+      <QTClueStage page={page} />
+      <HowItWorks page={page} />
+      <HowToPrepare page={page} />
+      <GuestQuizmaster page={page} />
+      <PerksAndPrizes page={page} />
+      <Partners page={page} />
+      <RegisterSection settings={settings} page={page} />
+      <WhatHappensOnTheDay page={page} />
+      <WatchSection page={page} />
+      <PreviousHighlights page={page} />
+      <TestimonialsTicker page={page} />
+      <FAQSection settings={settings} page={page} />
+    </main>
+    <QTCompanion settings={settings} />
+    <MobileStickyCta settings={settings} page={page} />
+  </div>
+  <Footer />
+</BaseLayout>
+
+<script>
+  import '../../lib/events/qqq-2027/qqq';
+</script>

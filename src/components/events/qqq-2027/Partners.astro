@@ -1,0 +1,41 @@
+---
+import { resolveImageUrl } from '../../../lib/events/qqq-2027/sanity';
+import type { QQQLandingPageData } from '../../../lib/events/qqq-2027/types';
+
+interface Props {
+  page: QQQLandingPageData;
+}
+
+const { page } = Astro.props;
+---
+
+<section class="section" aria-labelledby="partners-heading">
+  <div class="container">
+    <div class="section-header partners-header">
+      <h2 class="section-title" id="partners-heading">{page.partnersHeading}</h2>
+    </div>
+
+    <div class="partners-row">
+      {page.partners.map((partner) => {
+        const logoSrc = resolveImageUrl(partner.logo, { width: 320 });
+        return (
+          <div class="partner-card">
+            {logoSrc && (
+              <img
+                src={logoSrc}
+                alt={partner.logoAlt || `${partner.name} logo`}
+                class="partner-logo"
+                width="160"
+                height="56"
+                decoding="async"
+                onerror="this.style.display='none';"
+              />
+            )}
+            <span class="partner-role">{partner.role}</span>
+            <span class="partner-name">{partner.name}</span>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

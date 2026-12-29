@@ -1,0 +1,43 @@
+---
+import type { QQQLandingPageData, SiteSettingsData } from '../../../lib/events/qqq-2027/types';
+
+interface Props {
+  settings: SiteSettingsData;
+  page: QQQLandingPageData;
+}
+
+const { settings, page } = Astro.props;
+---
+
+<section class="countdown-band" aria-label="Event countdown and registration status">
+  <div class="container countdown-inner">
+    <div class="countdown-copy">
+      <p class="countdown-label" id="countdown-heading">{page.countdownHeading}</p>
+      <p class="countdown-status" id="registration-status-text">
+        {page.countdownStatusLabel}
+      </p>
+      <div class="closed-banner hidden" id="closed-banner" role="status">
+        {settings.closedMessage}
+      </div>
+    </div>
+
+    <div class="countdown-timer" id="countdown-timer" aria-label="Time remaining until quiz day">
+      <div class="time-box">
+        <span class="time-value" id="cd-days">00</span>
+        <span class="time-unit">Days</span>
+      </div>
+      <div class="time-box">
+        <span class="time-value" id="cd-hours">00</span>
+        <span class="time-unit">Hours</span>
+      </div>
+      <div class="time-box">
+        <span class="time-value" id="cd-mins">00</span>
+        <span class="time-unit">Mins</span>
+      </div>
+      <div class="time-box">
+        <span class="time-value" id="cd-secs">00</span>
+        <span class="time-unit">Secs</span>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+import type { QQQLandingPageData, SiteSettingsData } from '../../../lib/events/qqq-2027/types';
+
+interface Props {
+  settings: SiteSettingsData;
+  page: QQQLandingPageData;
+}
+
+const { settings, page } = Astro.props;
+---
+
+<div class="mobile-sticky-cta register-cta" id="mobile-sticky-cta" aria-hidden="true">
+  <div class="mobile-sticky-info">
+    <span class="mobile-sticky-fee"><span id="mobile-sticky-fee-val">{page.earlyBirdFee}</span> <small>per team</small></span>
+    <span class="mobile-sticky-close">Early bird 10 Jan · Closes 18 Jan</span>
+  </div>
+  <a
+    href={settings.registrationUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="btn btn-gold btn-sm mobile-sticky-btn"
+    tabindex="-1"
+  >
+    {page.registerCtaLabel}
+  </a>
+</div>

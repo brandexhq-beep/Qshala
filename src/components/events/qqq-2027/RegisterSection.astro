@@ -1,0 +1,127 @@
+---
+import { QQQ_CONFIG } from '../../../lib/events/qqq-2027/qqq2027';
+import { buildGoogleCalendarUrl, buildIcsDataUri } from '../../../lib/events/qqq-2027/calendar';
+import type { QQQLandingPageData, SiteSettingsData } from '../../../lib/events/qqq-2027/types';
+
+interface Props {
+  settings: SiteSettingsData;
+  page: QQQLandingPageData;
+}
+
+const { settings, page } = Astro.props;
+
+const calendarEvent = {
+  title: 'QShala Quriosity Quiz 2027',
+  description: settings.description,
+  location: page.venueLabel,
+  startISO: page.eventStartISO,
+  endISO: page.eventEndISO,
+  url: settings.registrationUrl,
+};
+
+const googleCalUrl = buildGoogleCalendarUrl(calendarEvent);
+const icsDataUri = buildIcsDataUri(calendarEvent);
+
+const schoolMailto = `mailto:${settings.email}?subject=${encodeURIComponent(
+  'QShala Quriosity Quiz 2027 — School Team Registration',
+)}&body=${encodeURIComponent(
+  'Hi QShala team,\n\nWe would like to register/coordinate teams from our school for QShala Quriosity Quiz 2027.\n\nSchool Name:\nJunior Teams (Grades 4 to 6):\nSenior Teams (Grades 7 to 9):\nCoordinator Name & Phone:\n',
+)}`;
+---
+
+<section id="register" class="section section-sky">
+  <div class="container">
+    <div class="reg-poster">
+      <div class="reg-poster-left">
+        <h2 class="section-title reg-title">{page.registerHeading}</h2>
+        <div class="reg-tiers">
+          <div class="reg-tier is-active" id="early-bird-tier">
+            <span class="reg-tier-badge" id="eb-status-badge">{page.earlyBirdLabel}</span>
+            <span class="reg-price">{page.earlyBirdFee}</span>
+            <span class="reg-price-unit">{page.feeUnitLabel}</span>
+          </div>
+          <div class="reg-tier" id="regular-tier">
+            <span class="reg-tier-badge">{page.regularLabel}</span>
+            <span class="reg-price">{page.fee}</span>
+            <span class="reg-price-unit">{page.feeUnitLabel}</span>
+          </div>
+        </div>
+        <p class="reg-close-copy">{page.registerCloseNote}</p>
+        <div class="reg-cta-group" id="reg-section-cta">
+          <a
+            href={settings.registrationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-gold btn-lg register-cta"
+          >
+            {page.registerCtaLabel}
+          </a>
+          <div class="save-date-row" aria-label="Save the date to your calendar">
+            <span class="save-date-label">Save the date:</span>
+            <a
+              href={googleCalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-link"
+            >
+              Google Calendar
+            </a>
+            <span class="save-date-sep" aria-hidden="true">·</span>
+            <a
+              href={icsDataUri}
+              download="qqq-2027.ics"
+              class="inline-link"
+            >
+              Apple / Outlook (.ics)
+            </a>
+          </div>
+        </div>
+        <p class="hidden reg-closed-copy" id="reg-section-closed">
+          {settings.closedMessage}
+        </p>
+      </div>
+
+      <div class="reg-poster-right">
+        <div class="reg-art-cluster" aria-hidden="true">
+          <img
+            src="/images/qqq-2027/elements/asset-8.svg"
+            alt=""
+            class="reg-art-badge"
+            width="92"
+            height="101"
+            decoding="async"
+          />
+          <img
+            src={QQQ_CONFIG.assets.qtHappy}
+            alt=""
+            class="reg-art-qt"
+            width="104"
+            height="90"
+            decoding="async"
+          />
+        </div>
+        <p class="reg-includes-statement">{page.registerIncludesNote}</p>
+      </div>
+    </div>
+
+    <div class="schools-box">
+      <div>
+        <h3 class="schools-heading">{page.schoolsHeading}</h3>
+        <p class="schools-lead">{page.schoolsLead}</p>
+        <p class="card-text schools-copy">{page.schoolsCopy}</p>
+      </div>
+      <div class="contact-pills">
+        <a href={schoolMailto} class="btn btn-outline btn-sm">{settings.email}</a>
+        <a href={`tel:${settings.phoneHref}`} class="btn btn-dark btn-sm nowrap">{settings.phoneDisplay}</a>
+        <button
+          type="button"
+          class="btn btn-sky-comic btn-sm"
+          id="copy-parent-link-btn"
+          data-copy-url={settings.registrationUrl}
+        >
+          Copy link for parents
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

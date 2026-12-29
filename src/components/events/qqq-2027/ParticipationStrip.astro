@@ -1,0 +1,66 @@
+---
+import type { QQQLandingPageData } from '../../../lib/events/qqq-2027/types';
+import { resolveImageUrl } from '../../../lib/events/qqq-2027/sanity';
+
+interface Props {
+  page: QQQLandingPageData;
+}
+
+const { page } = Astro.props;
+const schoolsCount = page.participationSchoolsCount ?? 29;
+const teamsCount = page.participationTeamsCount ?? 116;
+const studentsCount = page.participationStudentsCount || teamsCount * 3;
+const logos = (page.schoolLogos ?? []).filter((item) => Boolean(resolveImageUrl(item.logo, { height: 80 })));
+---
+
+<section class="participation-band" aria-label="Live participation counter and participating schools">
+  <div class="container">
+    <div class="participation-card">
+      <div class="participation-metrics">
+        <div class="participation-stat">
+          <span class="participation-value">{schoolsCount}</span>
+          <span class="participation-label">Schools Participating</span>
+        </div>
+        <span class="participation-divider" aria-hidden="true"></span>
+        <div class="participation-stat">
+          <span class="participation-value">{teamsCount}</span>
+          <span class="participation-label">Teams Registered</span>
+        </div>
+        <span class="participation-divider" aria-hidden="true"></span>
+        <div class="participation-stat">
+          <span class="participation-value">{studentsCount}</span>
+          <span class="participation-label">Students Quizzing</span>
+        </div>
+      </div>
+
+      {page.participationAsOfLabel && (
+        <p class="participation-asof">{page.participationAsOfLabel}</p>
+      )}
+    </div>
+
+    <div class="schools-marquee-wrap" aria-label={page.schoolLogosHeading || 'Participating Schools'}>
+      <p class="schools-marquee-label">{page.schoolLogosHeading || 'Participating Schools'}</p>
+
+      {logos.length > 0 ? (
+        <div class="schools-marquee-viewport">
+          <div class="schools-marquee-track">
+            {[...logos, ...logos].map((school, idx) => (
+              <div class="school-logo-pill" aria-hidden={idx >= logos.length ? 'true' : undefined}>
+                <img
+                  src={resolveImageUrl(school.logo, { height: 80 })}
+                  alt={idx >= logos.length ? '' : (school.logoAlt || `${school.name} logo`)}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div class="schools-marquee-placeholder">
+          <span>{schoolsCount} Bengaluru schools already on board — school logos updating soon</span>
+        </div>
+      )}
+    </div>
+  </div>
+</section>

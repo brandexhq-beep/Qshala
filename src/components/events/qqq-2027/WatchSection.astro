@@ -1,0 +1,94 @@
+---
+import type { QQQLandingPageData } from '../../../lib/events/qqq-2027/types';
+
+interface Props {
+  page: QQQLandingPageData;
+}
+
+const { page } = Astro.props;
+const videos =
+  page.watchVideos && page.watchVideos.length > 0
+    ? page.watchVideos
+    : [
+        {
+          id: page.youtubeShortId,
+          url: page.youtubeShortUrl,
+          title: 'QShala Quriosity Quiz Short',
+        },
+      ];
+---
+
+<section id="watch" class="section section-cream">
+  <div class="container">
+    <div class="watch-showcase">
+      <div class="watch-header-row">
+        <div class="watch-copy">
+          <h2 class="section-title watch-title">{page.watchHeading}</h2>
+          <div class="watch-actions">
+            <a
+              href={page.watchCtaUrl || 'https://www.youtube.com/@QShalaKids'}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-sky-comic btn-lg"
+            >
+              {page.watchCtaLabel}
+            </a>
+          </div>
+        </div>
+
+        <div class="watch-carousel-controls" aria-label="Video carousel controls">
+          <button
+            type="button"
+            id="watch-prev-btn"
+            class="watch-carousel-btn"
+            aria-label="Previous video"
+            disabled
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="watch-next-btn"
+            class="watch-carousel-btn"
+            aria-label="Next video"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="watch-carousel" class="watch-carousel">
+        <div id="watch-carousel-track" class="watch-carousel-track">
+          {videos.map((video) => (
+            <div class="video-card" data-aspect={video.aspect || 'portrait'}>
+              <div class="video-embed">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+                  title={video.title}
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="video-caption">
+                <span>{video.title}</span>
+                <a
+                  href={video.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="video-yt-link"
+                >
+                  Open on YouTube
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

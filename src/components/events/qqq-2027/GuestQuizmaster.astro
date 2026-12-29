@@ -1,0 +1,57 @@
+---
+import { QQQ_CONFIG } from '../../../lib/events/qqq-2027/qqq2027';
+import type { QQQLandingPageData } from '../../../lib/events/qqq-2027/types';
+
+interface Props {
+  page: QQQLandingPageData;
+}
+
+const { page } = Astro.props;
+---
+
+<section id="guest-quizmaster" class="section">
+  <div class="container">
+    <div class="quizmaster-box">
+      <div>
+        <h2 class="section-title qm-heading">
+          <svg class="qm-mic-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" y1="19" x2="12" y2="22" />
+          </svg>
+          {page.quizmasterHeading}
+        </h2>
+        <p class="section-subtitle qm-lead">{page.quizmasterLead}</p>
+        <p class="card-text qm-copy">{page.quizmasterDesc}</p>
+
+        <ul class="qm-bullets">
+          {page.quizmasterBullets.map((bullet) => (
+            <li><span class="check-dot" aria-hidden="true">✓</span> {bullet}</li>
+          ))}
+        </ul>
+
+        <a
+          href={page.quizmasterFormUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-sky-comic btn-lg"
+        >
+          {page.quizmasterCtaLabel}
+        </a>
+      </div>
+
+      <div class="qm-visual">
+        <img
+          src={QQQ_CONFIG.assets.qtQuizmaster}
+          alt="QT the Black Cat as Quizmaster"
+          class="qm-mascot-img"
+          width="140"
+          height="140"
+          decoding="async"
+        />
+        <h3 class="card-title">Last date: {page.quizmasterCloseDate}</h3>
+        <p class="card-text">{page.quizmasterVisualNote}</p>
+      </div>
+    </div>
+  </div>
+</section>

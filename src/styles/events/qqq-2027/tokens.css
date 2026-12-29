@@ -1,0 +1,155 @@
+/* hallmark: v2.0.0 · genre: playful · theme: qshala-brand · fonts: Mikado + Causten Round */
+/* ============================================================
+   QShala Official Brand Fonts & Design Tokens (June 2026)
+   Source: Brand Guideline 2026.pdf + Assets Qshala/1.4 Font Files
+   ============================================================ */
+
+/* Primary Display Font for Schools: Mikado */
+@font-face {
+  font-family: 'Mikado';
+  src: url('/images/qqq-2027/fonts/mikado-black.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mikado';
+  src: url('/images/qqq-2027/fonts/mikado-black.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Secondary Font Family (Body Copy): Causten Round */
+@font-face {
+  font-family: 'Causten Round';
+  src: url('/images/qqq-2027/fonts/causten-round-regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Causten Round';
+  src: url('/images/qqq-2027/fonts/causten-round-medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Causten Round';
+  src: url('/images/qqq-2027/fonts/causten-round-semibold.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Causten Round';
+  src: url('/images/qqq-2027/fonts/causten-round-bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Causten Round';
+  src: url('/images/qqq-2027/fonts/causten-round-extrabold.otf') format('opentype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Primary Font for Others: Causten Round Black */
+@font-face {
+  font-family: 'Causten Round Black';
+  src: url('/images/qqq-2027/fonts/causten-round-black.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Core QShala Brand Palette (Brand Guideline 2026, p. 13) */
+  --qshala-sky: #30B2E7;       /* Qurious Sky — C67 M10 Y0 K0 */
+  --qshala-sky-hover: #22A5DC;
+  --qshala-sky-deep: #0369A1;  /* Accessible >= 5.5:1 text accent on cream/sky */
+  --qshala-sky-soft: #EBF6FC;
+  --qshala-sky-tint: #DFF1FB;
+  --qshala-sky-glow: rgba(48, 178, 231, 0.14);
+  --qshala-sky-line: rgba(48, 178, 231, 0.25);
+  --qshala-sky-border: rgba(48, 178, 231, 0.35);
+
+  --qshala-gold: #FDB913;      /* Joy of Quest — C0 M30 Y100 K0 */
+  --qshala-gold-hover: #F5AA00;
+  --qshala-gold-soft: #FFF7DF;
+  --qshala-gold-glow: rgba(253, 185, 19, 0.16);
+  --qshala-gold-tint: rgba(253, 185, 19, 0.2);
+
+  --qshala-green: #75B543;     /* Always Questioning — C60 M7 Y100 K0 */
+  --qshala-green-deep: #3B6E18; /* Accessible >= 5.8:1 for white checkmarks */
+  --qshala-green-soft: #EEF7E6;
+
+  /* Neutrals (Warm QShala Cream & Charcoal, off-pure-white) */
+  --qshala-cream: #FFFDF5;
+  --qshala-paper: #FDFBF4;
+  --qshala-paper-sky: #F8FCFF;
+  --qshala-header-bg: rgba(253, 251, 244, 0.94);
+  --qshala-surface-glass: rgba(253, 251, 244, 0.9);
+  --qshala-surface-muted: rgba(253, 251, 244, 0.72);
+
+  --qshala-navy: #141619;      /* Brand ink charcoal */
+  --qshala-navy-hover: #252930;
+  --qshala-video-bg: #0E1115;
+  --qshala-muted: #4A5058;
+  --qshala-muted-light: #596069;
+
+  --qshala-border: rgba(20, 22, 25, 0.11);
+  --qshala-border-subtle: rgba(20, 22, 25, 0.08);
+  --qshala-border-strong: #141619;
+  --qshala-border-input: rgba(20, 22, 25, 0.24);
+  --qshala-border-dashed: rgba(20, 22, 25, 0.28);
+  --qshala-tab-track: rgba(20, 22, 25, 0.06);
+
+  --qshala-on-dark: #FFFDF5;
+  --qshala-on-dark-muted: rgba(255, 253, 245, 0.82);
+  --qshala-on-dark-subtle: rgba(255, 253, 245, 0.72);
+  --qshala-on-dark-border: rgba(255, 253, 245, 0.25);
+  --qshala-on-dark-line: rgba(255, 253, 245, 0.14);
+  --qshala-on-dark-chip: rgba(255, 253, 245, 0.09);
+  --qshala-on-dark-chip-border: rgba(255, 253, 245, 0.16);
+  --qshala-backdrop: rgba(20, 22, 25, 0.56);
+  --qshala-backdrop-soft: rgba(20, 22, 25, 0.45);
+
+  /* Official Brand Typography (Brand Guideline 2026, pp. 18-20) */
+  --font-display: 'Mikado', 'Causten Round Black', system-ui, sans-serif;
+  --font-body: 'Causten Round', system-ui, -apple-system, sans-serif;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --shadow-soft: 0 10px 30px rgba(20, 22, 25, 0.06);
+  --shadow-card: 0 4px 20px rgba(20, 22, 25, 0.05);
+  --shadow-pill: 0 2px 12px rgba(20, 22, 25, 0.05);
+  --shadow-tab: 0 2px 6px rgba(20, 22, 25, 0.08);
+  --shadow-qt: drop-shadow(0 12px 24px rgba(20, 22, 25, 0.08));
+  --shadow-comic: 0 4px 0 #141619;
+  --shadow-comic-sm: 0 3px 0 #141619;
+  --shadow-comic-lg: 0 8px 0 #141619;
+  --shadow-comic-xl: 0 12px 0 #141619;
+  --shadow-gold: 0 6px 20px rgba(253, 185, 19, 0.35);
+
+  /* Layout */
+  --container-max: 1200px;
+  --nav-height: 78px;
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+}
