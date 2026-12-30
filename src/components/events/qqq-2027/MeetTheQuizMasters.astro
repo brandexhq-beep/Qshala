@@ -8,9 +8,10 @@ interface Props {
 
 const { page } = Astro.props;
 const quizMasters = page.quizMasters ?? [];
+const shouldShow = page.showQuizMasters === true && quizMasters.length > 0;
 ---
 
-{quizMasters.length > 0 && (
+{shouldShow && (
   <section id="meet-the-quiz-masters" class="section section-paper qm-team-section" aria-labelledby="qm-team-heading">
     <div class="container">
       <div class="section-header">
@@ -26,8 +27,8 @@ const quizMasters = page.quizMasters ?? [];
       <div class="qm-team-grid">
         {quizMasters.map((qm, idx) => {
           const isFirst = idx === 0;
-          const photoUrl = resolveImageUrl(qm.photo, { width: 520, height: 520 }) || (isFirst ? '/assets/team/sachin-ravi.webp' : '/assets/team/raghav-chakravarthy.webp');
-          const blogHref = qm.blogUrl || '/blog';
+          const photoUrl = resolveImageUrl(qm.photo, { width: 520, height: 520 }) || '/images/qqq-2027/qt/qt-quizzing.svg';
+          const blogHref = qm.blogUrl?.trim() || '';
           const isExternal = /^https?:\/\//i.test(blogHref);
           return (
             <article class={`qm-founder-card ${isFirst ? 'is-gold' : 'is-sky'}`}>
@@ -49,20 +50,22 @@ const quizMasters = page.quizMasters ?? [];
                   {qm.role && <p class="qm-founder-role">{qm.role}</p>}
                 </div>
                 <p class="qm-founder-bio">{qm.bio}</p>
-                <div class="qm-founder-actions">
-                  <a
-                    href={blogHref}
-                    target={isExternal ? '_blank' : undefined}
-                    rel={isExternal ? 'noopener noreferrer' : undefined}
-                    class="btn btn-gold btn-sm qm-founder-btn"
-                  >
-                    {qm.blogButtonLabel || `Read about ${qm.name.split(' ')[0]}`}
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <line x1="5" y1="12" x2="19" y2="12"></line>
-                      <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                  </a>
-                </div>
+                {blogHref && (
+                  <div class="qm-founder-actions">
+                    <a
+                      href={blogHref}
+                      target={isExternal ? '_blank' : undefined}
+                      rel={isExternal ? 'noopener noreferrer' : undefined}
+                      class="btn btn-gold btn-sm qm-founder-btn"
+                    >
+                      {qm.blogButtonLabel || `Read about ${qm.name.split(' ')[0]}`}
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                      </svg>
+                    </a>
+                  </div>
+                )}
               </div>
             </article>
           );

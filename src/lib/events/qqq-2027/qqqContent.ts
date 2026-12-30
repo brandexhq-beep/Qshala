@@ -176,28 +176,10 @@ const FALLBACK_PAGE: QQQLandingPageData = {
   quizmasterVisualNote:
     'Best questions are asked on stage at NIMHANS, credited to the student, and win a special prize.',
 
+  showQuizMasters: false,
   quizMastersHeading: 'Meet the Quiz Masters',
-  quizMastersSubtitle: 'Lawyers by training. Quizzers at heart.',
-  quizMasters: [
-    {
-      name: 'Sachin Ravi',
-      role: 'Co-Founder & Quiz Master',
-      badge: 'Co-Founder',
-      bio: 'Sachin won a surprise school quiz at ten and never looked back, collecting national and international quiz titles along the way. Today he brings that first thrill of a good question to students, teams and communities across India.',
-      photo: '/assets/team/sachin-ravi.webp',
-      blogButtonLabel: 'Read More',
-      blogUrl: '/blog',
-    },
-    {
-      name: 'Raghav Chakravarthy',
-      role: 'Co-Founder & Quiz Master',
-      badge: 'Co-Founder',
-      bio: "Raghav's love of learning began at the dinner table, in conversations with his father on everything from current affairs to technology. It led him to quizzing, and to writing Ready for the Law Challenge.",
-      photo: '/assets/team/raghav-chakravarthy.webp',
-      blogButtonLabel: 'Read More',
-      blogUrl: '/blog',
-    },
-  ],
+  quizMastersSubtitle: '',
+  quizMasters: [],
 
   perksHeading: 'What every team gets',
   teamPerks: [...TEAM_PERKS],

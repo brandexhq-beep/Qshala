@@ -200,6 +200,7 @@ export interface QQQLandingPageData {
   quizmasterFormUrl: string;
   quizmasterVisualNote: string;
 
+  showQuizMasters?: boolean;
   quizMastersHeading: string;
   quizMastersSubtitle: string;
   quizMasters: QuizMasterData[];
