@@ -245,6 +245,35 @@ export default defineType({
     defineField({ name: 'quizmasterCtaLabel', title: 'CTA Button Label', type: 'string', group: 'quizmaster' }),
     defineField({ name: 'quizmasterFormUrl', title: 'Submission Form URL', type: 'url', group: 'quizmaster' }),
     defineField({ name: 'quizmasterVisualNote', title: 'Side Card Note', type: 'text', rows: 2, group: 'quizmaster' }),
+    defineField({ name: 'quizMastersHeading', title: 'Meet the Quiz Masters Heading', type: 'string', group: 'quizmaster' }),
+    defineField({ name: 'quizMastersSubtitle', title: 'Meet the Quiz Masters Subtitle', type: 'string', group: 'quizmaster' }),
+    defineField({
+      name: 'quizMasters',
+      title: 'Meet the Quiz Masters Cards',
+      description: 'Two founder-style cards with photo, short bio, and a button linking to a blog post about each Quiz Master.',
+      type: 'array',
+      group: 'quizmaster',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            { name: 'name', title: 'Name', type: 'string', validation: (Rule) => Rule.required() },
+            { name: 'role', title: 'Role (e.g. Co-Founder & Quiz Master)', type: 'string' },
+            { name: 'badge', title: 'Photo Badge (e.g. Co-Founder)', type: 'string' },
+            { name: 'bio', title: 'Short Bio', type: 'text', rows: 3, validation: (Rule) => Rule.required() },
+            {
+              name: 'photo',
+              title: 'Photo',
+              type: 'image',
+              options: { hotspot: true },
+            },
+            { name: 'blogButtonLabel', title: 'Button Label (e.g. Read More)', type: 'string', initialValue: 'Read More' },
+            { name: 'blogUrl', title: 'Blog Post Link (e.g. /blog/sachin-ravi)', type: 'string' },
+          ],
+          preview: { select: { title: 'name', subtitle: 'role', media: 'photo' } },
+        },
+      ],
+    }),
 
     // Perks, Prizes & Partners (inline so no collision with global partner schema)
     defineField({ name: 'perksHeading', title: 'Perks Heading', type: 'string', group: 'perksPrizes' }),

@@ -3559,6 +3559,194 @@ html.hero-revealed .hero-cta-row {
   }
 }
 
+/* ========================
+   Meet the Quiz Masters (Founder-Style Cards)
+   ======================== */
+.qm-team-section {
+  background: var(--qshala-cream);
+  padding: 56px 0;
+}
+
+.qm-team-kicker {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--qshala-gold);
+  color: var(--qshala-navy);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.qm-team-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+@media (min-width: 1024px) {
+  .qm-team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.qm-founder-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 28px;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 2px solid rgba(17, 24, 39, 0.12);
+  box-shadow: var(--shadow-comic-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  height: 100%;
+}
+
+.qm-founder-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-comic);
+}
+
+@media (min-width: 640px) {
+  .qm-founder-card {
+    flex-direction: row;
+    align-items: stretch;
+    padding: 32px;
+    gap: 28px;
+  }
+}
+
+.qm-founder-media {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.qm-founder-photo-wrap {
+  width: 192px;
+  height: 192px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #fffbeb;
+  border: 3px solid #fcd34d;
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.1);
+}
+
+.qm-founder-card.is-sky .qm-founder-photo-wrap {
+  border-color: #7dd3fc;
+}
+
+.qm-founder-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .qm-founder-photo-wrap {
+    width: 212px;
+    height: 212px;
+  }
+}
+
+.qm-founder-pill {
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  background: var(--qshala-gold);
+  color: var(--qshala-navy);
+  box-shadow: 0 4px 10px rgba(17, 24, 39, 0.12);
+}
+
+.qm-founder-card.is-sky .qm-founder-pill {
+  background: var(--qshala-sky);
+  color: #ffffff;
+}
+
+.qm-founder-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+  padding-top: 8px;
+}
+
+@media (min-width: 640px) {
+  .qm-founder-body {
+    text-align: left;
+    padding-top: 0;
+  }
+}
+
+.qm-founder-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-weight: 900;
+  color: var(--qshala-navy);
+  line-height: 1.15;
+}
+
+.qm-founder-role {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #d97706;
+}
+
+.qm-founder-card.is-sky .qm-founder-role {
+  color: var(--qshala-sky-deep);
+}
+
+.qm-founder-bio {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.58;
+  font-weight: 600;
+  color: #334155;
+}
+
+.qm-founder-actions {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .qm-founder-actions {
+    justify-content: flex-start;
+  }
+}
+
+.qm-founder-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 }
 
 /* Top-level keyframes extracted outside .qqq-2027-page */

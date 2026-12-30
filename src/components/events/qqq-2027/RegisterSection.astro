@@ -27,6 +27,12 @@ const schoolMailto = `mailto:${settings.email}?subject=${encodeURIComponent(
 )}&body=${encodeURIComponent(
   'Hi QShala team,\n\nWe would like to register/coordinate teams from our school for QShala Quriosity Quiz 2027.\n\nSchool Name:\nJunior Teams (Grades 4 to 6):\nSenior Teams (Grades 7 to 9):\nCoordinator Name & Phone:\n',
 )}`;
+
+const whatsappDigits = settings.phoneHref.replace(/[^\d]/g, '');
+const whatsappContactUrl = `https://wa.me/${whatsappDigits}`;
+const parentShareMessage =
+  'Hey! I heard about this Quiz in Bangalore for kids of grades 3-8 that I think you might like! Check out the QShala Quriosity Quiz 2027! https://qshala.com/blog/qshala-quriosity-quiz-qqq-2027';
+const parentShareUrl = `https://wa.me/?text=${encodeURIComponent(parentShareMessage)}`;
 ---
 
 <section id="register" class="section section-sky">
@@ -112,15 +118,24 @@ const schoolMailto = `mailto:${settings.email}?subject=${encodeURIComponent(
       </div>
       <div class="contact-pills">
         <a href={schoolMailto} class="btn btn-outline btn-sm">{settings.email}</a>
-        <a href={`tel:${settings.phoneHref}`} class="btn btn-dark btn-sm nowrap">{settings.phoneDisplay}</a>
-        <button
-          type="button"
-          class="btn btn-sky-comic btn-sm"
-          id="copy-parent-link-btn"
-          data-copy-url={settings.registrationUrl}
+        <a
+          href={whatsappContactUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-dark btn-sm nowrap"
+          aria-label={`Chat with QShala on WhatsApp: ${settings.phoneDisplay}`}
         >
-          Copy link for parents
-        </button>
+          WhatsApp: {settings.phoneDisplay}
+        </a>
+        <a
+          href={parentShareUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-sky-comic btn-sm nowrap"
+          id="tell-parent-whatsapp-btn"
+        >
+          Tell another parent
+        </a>
       </div>
     </div>
   </div>

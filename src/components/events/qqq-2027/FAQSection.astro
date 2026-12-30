@@ -1,5 +1,4 @@
 ---
-import { QQQ_CONFIG } from '../../../lib/events/qqq-2027/qqq2027';
 import type { QQQLandingPageData, SiteSettingsData } from '../../../lib/events/qqq-2027/types';
 
 interface Props {
@@ -8,6 +7,19 @@ interface Props {
 }
 
 const { settings, page } = Astro.props;
+
+const FAQ_QT_MASCOTS = [
+  '/images/qqq-2027/qt/qt-curious.svg',
+  '/images/qqq-2027/qt/qt-sherlock.svg',
+  '/images/qqq-2027/qt/qt-idea.svg',
+  '/images/qqq-2027/qt/qt-thinking.svg',
+  '/images/qqq-2027/qt/qt-puzzle.svg',
+  '/images/qqq-2027/qt/qt-quizzing.svg',
+  '/images/qqq-2027/qt/qt-happy.svg',
+  '/images/qqq-2027/qt/qt-announce.svg',
+  '/images/qqq-2027/qt/qt-trophy.svg',
+  '/assets/qt/QT reading.svg',
+];
 ---
 
 <section id="faq" class="section section-sky" aria-labelledby="faq-heading">
@@ -76,7 +88,7 @@ const { settings, page } = Astro.props;
                 )}
               </div>
               <img
-                src={QQQ_CONFIG.assets.qtPeek2}
+                src={FAQ_QT_MASCOTS[idx % FAQ_QT_MASCOTS.length]}
                 alt=""
                 class="faq-qt-peek"
                 width="64"

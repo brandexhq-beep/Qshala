@@ -1,0 +1,73 @@
+---
+import type { QQQLandingPageData } from '../../../lib/events/qqq-2027/types';
+import { resolveImageUrl } from '../../../lib/events/qqq-2027/sanity';
+
+interface Props {
+  page: QQQLandingPageData;
+}
+
+const { page } = Astro.props;
+const quizMasters = page.quizMasters ?? [];
+---
+
+{quizMasters.length > 0 && (
+  <section id="meet-the-quiz-masters" class="section section-paper qm-team-section" aria-labelledby="qm-team-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="qm-team-kicker">Your Hosts on Stage</span>
+        <h2 class="section-title" id="qm-team-heading">
+          {page.quizMastersHeading || 'Meet the Quiz Masters'}
+        </h2>
+        <p class="section-subtitle">
+          {page.quizMastersSubtitle || 'Lawyers by training. Quizzers at heart.'}
+        </p>
+      </div>
+
+      <div class="qm-team-grid">
+        {quizMasters.map((qm, idx) => {
+          const isFirst = idx === 0;
+          const photoUrl = resolveImageUrl(qm.photo, { width: 520, height: 520 }) || (isFirst ? '/assets/team/sachin-ravi.webp' : '/assets/team/raghav-chakravarthy.webp');
+          const blogHref = qm.blogUrl || '/blog';
+          const isExternal = /^https?:\/\//i.test(blogHref);
+          return (
+            <article class={`qm-founder-card ${isFirst ? 'is-gold' : 'is-sky'}`}>
+              <div class="qm-founder-media">
+                <div class="qm-founder-photo-wrap">
+                  <img
+                    src={photoUrl}
+                    alt={`${qm.name} — ${qm.role || 'Quiz Master'}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <span class="qm-founder-pill">{qm.badge || qm.role || 'Quiz Master'}</span>
+              </div>
+
+              <div class="qm-founder-body">
+                <div>
+                  <h3 class="qm-founder-name">{qm.name}</h3>
+                  {qm.role && <p class="qm-founder-role">{qm.role}</p>}
+                </div>
+                <p class="qm-founder-bio">{qm.bio}</p>
+                <div class="qm-founder-actions">
+                  <a
+                    href={blogHref}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noopener noreferrer' : undefined}
+                    class="btn btn-gold btn-sm qm-founder-btn"
+                  >
+                    {qm.blogButtonLabel || `Read about ${qm.name.split(' ')[0]}`}
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+)}

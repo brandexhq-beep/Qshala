@@ -1,5 +1,4 @@
 ---
-import { QQQ_CONFIG } from '../../../lib/events/qqq-2027/qqq2027';
 import type { QQQLandingPageData } from '../../../lib/events/qqq-2027/types';
 
 interface Props {
@@ -15,11 +14,11 @@ const { page } = Astro.props;
       <h2 class="section-title">
         {page.aboutHeading}
         <img
-          src={QQQ_CONFIG.assets.qtPeek}
+          src="/images/qqq-2027/qt/qt-curious.svg"
           alt=""
           class="section-title-mascot"
-          width="48"
-          height="44"
+          width="56"
+          height="56"
           decoding="async"
         />
       </h2>

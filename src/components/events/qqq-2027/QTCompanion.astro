@@ -7,6 +7,8 @@ interface Props {
 }
 
 const { settings } = Astro.props;
+const whatsappDigits = settings.phoneHref.replace(/[^\d]/g, '');
+const whatsappUrl = `https://wa.me/${whatsappDigits}`;
 ---
 
 <aside class="qt-companion" id="qt-companion" aria-label="QT Quiz Companion">
@@ -17,8 +19,14 @@ const { settings } = Astro.props;
       <a href={`mailto:${settings.email}`} class="inline-link qt-companion-link">
         {settings.email}
       </a>
-      <a href={`tel:${settings.phoneHref}`} class="inline-link qt-companion-link">
-        {settings.phoneDisplay}
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-link qt-companion-link"
+        aria-label={`Chat on WhatsApp: ${settings.phoneDisplay}`}
+      >
+        WhatsApp: {settings.phoneDisplay}
       </a>
     </div>
   </div>

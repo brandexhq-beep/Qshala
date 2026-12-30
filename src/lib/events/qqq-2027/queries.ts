@@ -122,6 +122,20 @@ export const QQQ_LANDING_PAGE_QUERY = /* groq */ `
     quizmasterCtaLabel,
     quizmasterFormUrl,
     quizmasterVisualNote,
+    quizMastersHeading,
+    quizMastersSubtitle,
+    quizMasters[]{
+      name,
+      role,
+      badge,
+      bio,
+      photo{
+        ...,
+        asset->{url}
+      },
+      blogButtonLabel,
+      blogUrl
+    },
     perksHeading,
     teamPerks,
     prizesHeading,

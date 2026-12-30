@@ -122,6 +122,16 @@ export interface TestimonialData {
   attribution: string;
 }
 
+export interface QuizMasterData {
+  name: string;
+  role?: string;
+  badge?: string;
+  bio: string;
+  photo?: SanityImageAsset | string;
+  blogButtonLabel?: string;
+  blogUrl?: string;
+}
+
 export interface QQQLandingPageData {
   heroSubtitle: string;
   eventDateLabel: string;
@@ -189,6 +199,10 @@ export interface QQQLandingPageData {
   quizmasterCtaLabel: string;
   quizmasterFormUrl: string;
   quizmasterVisualNote: string;
+
+  quizMastersHeading: string;
+  quizMastersSubtitle: string;
+  quizMasters: QuizMasterData[];
 
   perksHeading: string;
   teamPerks: string[];
